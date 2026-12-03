@@ -21,8 +21,7 @@ import java.util.Locale;
  * @invariant `capienza > 0`.
  */
 public class Aula {
-    /** Formato ammesso per il codice: solo lettere e cifre. */
-    private static final String FORMATO_CODICE = "[A-Za-z0-9]+";
+    private static final String FORMATO_CODICE = "[A-Za-z0-9]+"; ///< Formato ammesso per il codice: solo lettere e cifre.
 
     private final String codice;
     private String nome;
