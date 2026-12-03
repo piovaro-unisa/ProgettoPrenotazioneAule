@@ -1,7 +1,7 @@
 /**
  * @file Aula.java
  * @brief Entità aula del dipartimento.
- * @version 1.0
+ * @version 1.0.1
  */
 package it.unisa.diem.ids.model;
 
@@ -43,7 +43,7 @@ public class Aula {
      * @throws IllegalArgumentException se un campo non rispetta il proprio
      *         vincolo; il messaggio indica campo e vincolo.
      */
-    public Aula(String codice, String nome, String edificio, int piano, int capienza) {
+    public Aula(String codice, String nome, String edificio, int piano, int capienza) throws IllegalArgumentException {
         //NECESSARIO VALIDATORE
         this.codice = codice;
         this.nome = nome;
@@ -118,7 +118,7 @@ public class Aula {
             return false;
         }
         Aula a = (Aula) obj;
-        return this.codice.equals(a.codice);
+        return this.codice.equals(a.getCodice());
     }
 
     /** @return un hash coerente con equals(), calcolato sul codice. */
