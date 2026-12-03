@@ -1,13 +1,12 @@
 /**
  * @file Aula.java
  * @brief Entità aula del dipartimento.
+ * @author PietroIovaro
  * @version 1.0.1
- * @author Pietro Iovaro
  */
 package it.unisa.diem.ids.model;
 
 import java.util.Locale;
-
 /**
  * @brief Rappresenta un'aula prenotabile (requisiti ED1.1–ED1.5).
  *
