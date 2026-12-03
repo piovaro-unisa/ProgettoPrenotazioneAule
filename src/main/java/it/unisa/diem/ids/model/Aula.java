@@ -2,6 +2,7 @@
  * @file Aula.java
  * @brief Entità aula del dipartimento.
  * @version 1.0.1
+ * @author Pietro Iovaro
  */
 package it.unisa.diem.ids.model;
 
