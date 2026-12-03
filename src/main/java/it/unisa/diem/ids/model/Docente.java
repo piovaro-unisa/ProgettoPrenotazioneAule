@@ -25,8 +25,7 @@ import java.util.*;
  */
 public class Docente implements Comparable<Docente>{
     
-    /** Formato standard ammesso per l'e-mail: testo@dominio.estenzione. */
-    private static final String FORMATO_EMAIL = "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"; 
+    private static final String FORMATO_EMAIL = "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"; ///< Formato standard ammesso per l'e-mail: testo@dominio.estenzione. 
     
     private final String email;
     private String nome;
