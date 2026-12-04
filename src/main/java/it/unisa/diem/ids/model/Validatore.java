@@ -38,6 +38,21 @@ public class Validatore {
      *         il messaggio è del tipo "Nome non valido: il campo è obbligatorio".
      */
     static String testoObbligatorio(String valore, String nomeCampo) {
-        //da implementare
+        //da implementare //ciao Greta qui, ho aggiunto questo pezzo per verificare una cosa
+        //verificate se effettivamente va iplementato così :D
+        if (valore == null) {
+        throw new IllegalArgumentException(nomeCampo + " non valido: il campo è obbligatorio");
+        }
+
+        String pulito = valore.trim();
+        if (pulito.isEmpty()) {
+            throw new IllegalArgumentException(nomeCampo + " non valido: il campo è obbligatorio");
+        }
+
+        if (pulito.indexOf('|') >= 0) {
+            throw new IllegalArgumentException(nomeCampo + " non valido: contiene il carattere riservato '|'");
+        }
+
+        return pulito;
     }
 }
