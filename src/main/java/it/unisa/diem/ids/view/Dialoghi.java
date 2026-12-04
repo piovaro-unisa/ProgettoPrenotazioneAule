@@ -2,12 +2,17 @@
  * @file Dialoghi.java
  * @brief Finestre di dialogo comuni a tutte le sezioni della GUI.
  * @author rosaleporace
- * @version 1.0
+ * @version 1.0.1
  */
 package it.unisa.diem.ids.view;
 
 import it.unisa.diem.ids.model.*; //necessaria_Prenotazione
 import java.util.List;
+import java.util.Optional;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ButtonBar.ButtonData;
+
 
 /**
  * @brief Mostra errori, avvisi, richieste di conferma e conflitti con
@@ -37,7 +42,11 @@ public class Dialoghi {
      *            il messaggio dell'eccezione.
      */
     public static void errore(String messaggio) {
-        //da implementare
+    Alert alert=new Alert(Alert.AlertType.ERROR);
+    alert.setTitle("Errore");
+    alert.setHeaderText("Si è verificato un errore");
+    alert.setContentText(messaggio);
+    alert.showAndWait();
     }
 
     /**
@@ -46,7 +55,11 @@ public class Dialoghi {
      * @param[in] messaggio il testo da mostrare.
      */
     public static void informa(String messaggio) {
-        //da implementare
+    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+    alert.setTitle("Informazione");
+    alert.setHeaderText(null);
+    alert.setContentText(messaggio);
+    alert.showAndWait();
     }
 
     /**
@@ -60,7 +73,13 @@ public class Dialoghi {
      * @return true se l'utente sceglie OK, false se annulla o chiude.
      */
     public static boolean conferma(String descrizioneOperazione) {
-       //da implementare
+       Alert alert = new Alert(
+            Alert.AlertType.CONFIRMATION,
+            descrizioneOperazione);
+
+    Optional<ButtonType> risposta = alert.showAndWait();
+
+    return risposta.isPresent() && risposta.get() == ButtonType.OK;
     }
 
     /**
@@ -71,7 +90,22 @@ public class Dialoghi {
      * @pre `conflitti != null && !conflitti.isEmpty()`
      */
     public static void mostraConflitti(List<Prenotazione> conflitti) {
-        //da implementare
+         assert conflitti != null && !conflitti.isEmpty();
+
+        String messaggio = conflitti.size() + " conflitti rilevati:\n\n";
+
+        for (Prenotazione p : conflitti) {
+
+            messaggio += "Data: " + p.getData() + "\n"
+                    + "Orario: " + p.getOraInizio()
+                    + " - " + p.getOraFine() + "\n"
+                    + "Aula: " + p.getAula().getCodice()
+                    + " - " + p.getAula().getNome() + "\n"
+                    + "Docente: " + p.getDocente().getCognome()
+                    + " " + p.getDocente().getNome() + "\n\n";
+        }
+
+        errore(messaggio);
     }
 
     /**
@@ -83,6 +117,31 @@ public class Dialoghi {
      * @return la scelta dell'utente; ANNULLA se chiude la finestra.
      */
     public static SceltaSerie chiediSceltaSerie() {
-        //da implementare
+        ButtonType soloQuesta = new ButtonType("Solo questa");
+        ButtonType tutteFuture = new ButtonType("Tutte le future");
+        ButtonType annulla = new ButtonType("Annulla", ButtonData.CANCEL_CLOSE);
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION,
+                                "Cosa vuoi cancellare?",
+                                soloQuesta, tutteFuture, annulla);
+
+        alert.setTitle("Cancellazione prenotazione");
+        alert.setHeaderText("La prenotazione fa parte di una serie settimanale.");
+
+        Optional<ButtonType> risposta = alert.showAndWait();
+
+        if (risposta.isPresent()) {
+
+            if (risposta.get() == soloQuesta) {
+                return SceltaSerie.SOLO_QUESTA;
+            }
+
+            if (risposta.get() == tutteFuture) {
+                return SceltaSerie.TUTTE_FUTURE;
+            }
+        }
+
+        return SceltaSerie.ANNULLA;
+    
     }  
 }
