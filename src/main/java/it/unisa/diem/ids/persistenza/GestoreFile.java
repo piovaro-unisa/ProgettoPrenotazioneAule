@@ -1,18 +1,15 @@
 /**
  * @file GestoreFile.java
  * @brief Salvataggio e caricamento dell'archivio su file di testo.
- * @author PietroIovaro
- * @version 1.0
+ * @author Pietro Iovaro
+ * @version 2.0
  *
  */
 package it.unisa.diem.ids.persistenza;
 
 import it.unisa.diem.ids.model.*;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.IOException;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -49,20 +46,32 @@ public class GestoreFile {
         this.nomeFile = nomeFile;
     }
     /**
-     * @brief Salva l'intero archivio sul file, sostituendone il contenuto
-     *        (FI4.1, FI4.3).
+     * @brief Salva l'intero archivio su file di testo in UTF-8 (FI4.1, FI4.3).
      *
-     * Scrive prima le aule, poi i docenti, poi le prenotazioni: con
-     * quest'ordine, quando carica() legge una prenotazione, aula e docente
-     * esistono già.
+     * Scrive prima le aule, poi i docenti e infine le prenotazioni.
+     * Durante il caricamento, questo ordine rende disponibili l'aula e
+     * il docente associati prima che venga letta la relativa prenotazione.
      *
-     * @param[in] archivio l'archivio da salvare.
-     * @pre `archivio != null`
-     * @post Il file contiene una riga per ogni aula, docente e prenotazione.
-     * @throws IOException se il file non può essere scritto.
+     * @param[in] archivio archivio da salvare.
+     * @pre `archivio` è diverso da `null`.
+     * @post Se il metodo termina correttamente, il file contiene una riga
+     *       per ogni aula, docente e prenotazione dell'archivio.
+     * @throws IOException se l'apertura, la scrittura o la chiusura del file fallisce.
+     * @note Il file esistente viene svuotato all'apertura. Se la scrittura
+     *       si interrompe, l'archivio può rimanere incompleto.
      */
     public void salva(Archivio archivio) throws IOException {
-        //DA IMPLEMENTARE
+        try (BufferedWriter out = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(nomeFile), StandardCharsets.UTF_8))) {
+            for (Aula aula : archivio.getAule().getTutte()) {
+                scrivi(out, rigaDi(aula));
+            }
+            for (Docente docente : archivio.getDocenti().getTutti()) {
+                scrivi(out, rigaDi(docente));
+            }
+            for (Prenotazione prenotazione : archivio.getPrenotazioni().getTutte()) {
+                scrivi(out, rigaDi(prenotazione));
+            }
+        }
     }
     /**
      * @brief Carica nell'archivio i dati del file (UC18).
@@ -78,28 +87,55 @@ public class GestoreFile {
      *         il messaggio indica il numero di riga (FI4.4).
      */
     public void carica(Archivio destinazione) throws IOException {
-        //DA IMPLEMENTARE
+        FileInputStream fis;
+
+        try{
+            fis = new FileInputStream(nomeFile);
+        }catch(FileNotFoundException e){
+            return;
+        }
+
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(fis, StandardCharsets.UTF_8))) {
+            String line;
+            int numero = 0;
+            while ((line = in.readLine()) != null) {
+                numero++;
+                if(!line.isEmpty()){
+                    leggiRiga(line, numero, destinazione);
+                }
+            }
+        }
     }
     /**
      * @brief Riga di testo che rappresenta un'aula che verrà scritta nel file.
      * @return "AULA|codice|nome|edificio|piano|capienza".
      */
     private String rigaDi(Aula aula) {
-        //DA IMPLEMENTARE
+        return String.join(SEPARATORE, RECORD_AULA,
+                aula.getCodice(), aula.getNome(),
+                aula.getEdificio(),
+                Integer.toString(aula.getPiano()),
+                Integer.toString(aula.getCapienza()));
     }
     /**
      * @brief Riga di testo che rappresenta un docente che verrà scritta nel file.
      * @return "DOCENTE|email|nome|cognome".
      */
     private String rigaDi(Docente docente) {
-        //DA IMPLEMENTARE
+        return String.join(SEPARATORE, RECORD_DOCENTE,
+                docente.getEmail(), docente.getNome(),
+                docente.getCognome());
     }
     /**
      * @brief Riga di testo che rappresenta una prenotazione che verrà scritta nel file.
      * @return "PRENOTAZIONE|codiceAula|emailDocente|tipo|denominazione|data|inizio|fine|idSerie".
      */
     private String rigaDi(Prenotazione prenotazione) {
-        //DA IMPLEMENTARE
+        return String.join(SEPARATORE, RECORD_PRENOTAZIONE,
+                prenotazione.getAula().getCodice(), prenotazione.getDocente().getEmail(),
+                prenotazione.getTipo().name(), prenotazione.getDenominazione(),
+                prenotazione.getData().toString(), prenotazione.getOraInizio().toString(),
+                prenotazione.getOraFine().toString(), Integer.toString(prenotazione.getIdSerie()));
     }
     /**
      * @brief Interpreta una riga e aggiunge il record all'archivio.
@@ -118,7 +154,43 @@ public class GestoreFile {
      * @throws IOException "Archivio corrotto alla riga N: motivo".
      */
     private void leggiRiga(String riga, int numeroRiga, Archivio destinazione) throws IOException {
-        //DA IMPLEMENTARE
+        try {
+            String[] campi = riga.split("\\|", -1);
+
+            switch (campi[0]) {
+                case RECORD_AULA:
+                    verificaCampi(campi, 6);
+                    destinazione.getAule().aggiungi(new Aula(
+                            campi[1], campi[2], campi[3],
+                            Integer.parseInt(campi[4]), Integer.parseInt(campi[5])));
+                    break;
+
+                case RECORD_DOCENTE:
+                    verificaCampi(campi, 4);
+                    destinazione.getDocenti().aggiungi(new Docente(
+                            campi[1], campi[2], campi[3]));
+                    break;
+
+                case RECORD_PRENOTAZIONE:
+                    verificaCampi(campi, 9);
+                    Aula aula = destinazione.getAule().cercaPerCodice(campi[1]);
+                    Docente docente = destinazione.getDocenti().cercaPerEmail(campi[2]);
+
+                    destinazione.getPrenotazioni().aggiungiDaArchivio(new Prenotazione(
+                            aula, docente, TipoAttivita.valueOf(campi[3]), campi[4],
+                            LocalDate.parse(campi[5]), LocalTime.parse(campi[6]),
+                            LocalTime.parse(campi[7]), Integer.parseInt(campi[8])));
+                    break;
+
+                default:
+                    throw new IllegalArgumentException(
+                            "Tipo di riga sconosciuto: " + campi[0]);
+            }
+        } catch (RuntimeException errore) {
+            throw new IOException(
+                    "Archivio corrotto alla riga " + numeroRiga + ": " + errore.getMessage(),
+                    errore);
+        }
     }
 
     private void scrivi(BufferedWriter out, String riga) throws IOException {
