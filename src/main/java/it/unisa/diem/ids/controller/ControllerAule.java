@@ -1,0 +1,174 @@
+/**
+ * @file ControllerAule.java
+ * @brief Controller della sezione Aule (VistaAule.fxml).
+ * @author Pietro Iovaro
+ * @version 1.0
+ */
+package it.unisa.diem.ids.controller;
+
+import it.unisa.diem.ids.model.*;
+import it.unisa.diem.ids.persistenza.*;
+
+public class ControllerAule {
+    private static final String CRITERIO_NOME = "Nome"; ///< Voce del cambio criterio del nome
+    private static final String CRITERIO_CODICE = "Codice"; ///< Voce del cambio criterio del codice
+    private static final String CRITERIO_CAPIENZA = "Capienza minima"; ///< Voce del cambio criterio della capienza
+
+    private Archivio archivio;
+    private GestoreFile gestoreFile;
+    private Aula inModifica; ///< Aula in modifica nel form; null se il form è in modalità "Nuovo".
+    private ModalitaSelezione modalita;//AGGIUGERE INIZIALIZZAZIONE ///< Operazione in attesa che l'impiegato scelga una riga della tabella.
+
+    /**
+     * @brief Inizializzazione chiamata da FXMLLoader dopo il caricamento della
+     *        vista.
+     *
+     * Collega le colonne ai getter di Aula (PropertyValueFactory("codice"),
+     * ...) e riempie cmbCriterio. Aggiunge un listener a
+     * tabella.getSelectionModel().selectedItemProperty() che, quando
+     * l'impiegato sceglie una riga (valore non null), chiama onRigaScelta.
+     */
+    private void initialize() {
+
+    }
+    /**
+     * @brief Collega il controller ai dati; chiamato da Main dopo il
+     *        caricamento della vista.
+     * @param[in] archivio l'archivio dell'applicazione.
+     * @param[in] gestoreFile il gestore usato per salvare dopo ogni modifica.
+     * @pre parametri non null.
+     * @post La tabella mostra tutte le aule.
+     */
+    public void setModel(Archivio archivio, GestoreFile gestoreFile) {
+        this.archivio = archivio;
+        this.gestoreFile = gestoreFile;
+        aggiorna();
+    }
+    /**
+     * @brief Ricarica la tabella con tutte le aule (UC4).
+     *
+     * Usa FXCollections.observableArrayList(archivio.getAule().getTutte()).
+     * Se non ci sono aule lo scrive in lblStato (UC4-2a). Main lo chiama anche
+     * quando l'utente seleziona la scheda Aule.
+     */
+    public void aggiorna() {
+
+    }
+    /**
+     * @brief Prepara il form per una nuova aula (UC1, passi 1–2).
+     *
+     * Annulla un'eventuale Modifica o Cancella in attesa (modalita =
+     * NESSUNA), svuota i campi, abilita boxModulo e txtCodice e imposta
+     * inModifica a null.
+     */
+    private void onNuovo() {
+
+    }
+    /**
+     * @brief Avvia la modifica: l'impiegato ha premuto Modifica e ora deve
+     *        scegliere l'aula nella tabella (UC2, passo 1).
+     *
+     * Se non ci sono aule lo segnala con Dialoghi.informa. Altrimenti imposta
+     * modalita = MODIFICA, toglie la selezione dalla tabella (così anche la
+     * riga già evidenziata si può scegliere) e scrive in lblStato "Scegli
+     * nella tabella l'aula da modificare". Il form viene compilato da
+     * onRigaScelta.
+     */
+    private void onModifica() {
+
+    }
+    /**
+     * @brief Registra il form (UC1 passi 3–5, UC2 passi 3–5).
+     *
+     * Converte piano e capienza con convertiIntero. Se inModifica è null crea
+     * l'aula e la aggiunge all'elenco, altrimenti chiama inModifica.aggiorna(...).
+     * Poi salva, aggiorna la tabella, svuota il form e disabilita boxModulo.
+     * Se il model lancia
+     * IllegalArgumentException mostra il messaggio con Dialoghi.errore e
+     * lascia il form compilato (UC1-4a, UC1-4b, UC2-4a).
+     */
+    private void onSalva() {
+
+    }
+    /**
+     * @brief Svuota il form, disabilita boxModulo e annulla un'eventuale
+     *        Modifica o Cancella in attesa (modalita = NESSUNA), senza
+     *        modificare l'archivio (UC1-3a, UC2-3a).
+     */
+    private void onAnnulla() {
+
+    }
+    /**
+     * @brief Avvia la cancellazione: l'impiegato ha premuto Cancella e ora
+     *        deve scegliere l'aula nella tabella (UC3, passo 1).
+     *
+     * Se non ci sono aule lo segnala con Dialoghi.informa. Altrimenti imposta
+     * modalita = CANCELLAZIONE, toglie la selezione dalla tabella e scrive in
+     * lblStato "Scegli nella tabella l'aula da cancellare". La cancellazione
+     * avviene in onRigaScelta.
+     */
+    private void onCancella() {
+
+    }
+    /**
+     * @brief Esegue l'operazione in attesa sull'aula scelta nella tabella.
+     *
+     * Chiamato dal listener di selezione impostato in initialize().
+     * - modalita = MODIFICA (UC2, passo 2): copia nel form i dati dell'aula,
+     *   abilita boxModulo, disabilita txtCodice perché il codice non si può
+     *   modificare, e imposta inModifica = aula.
+     * - modalita = CANCELLAZIONE (UC3, passi 2–4): conta le prenotazioni
+     *   dell'aula con archivio.getPrenotazioni().filtraPerAula(aula).size() e
+     *   chiede conferma con Dialoghi.conferma, indicando l'aula e il numero di
+     *   prenotazioni (UC3-2, UC3-2a). Se l'impiegato conferma chiama
+     *   archivio.rimuoviAula(aula), salva e aggiorna; se annulla non cambia
+     *   nulla (UC3-3a).
+     * - modalita = NESSUNA: la riga resta solo selezionata.
+     * In tutti i casi riporta modalita a NESSUNA.
+     *
+     * @param[in] aula l'aula scelta.
+     * @pre `aula != null`
+     */
+    private void onRigaScelta(Aula aula) {
+
+    }
+    /**
+     * @brief Esegue la ricerca scelta in cmbCriterio (UC5).
+     *
+     * Chiama cercaPerNome, cercaPerCodice o cercaPerCapienzaMinima. Se la
+     * capienza non è un intero positivo mostra l'errore (UC5-1a); se non ci
+     * sono risultati lo segnala con Dialoghi.informa (UC5-2a).
+     */
+    private void onCerca() {
+
+    }
+
+    /**
+     * @brief Torna all'elenco completo delle aule.
+     */
+    private void onMostraTutte() {
+
+    }
+
+    /**
+     * @brief Converte il testo di un campo in intero.
+     * @param[in] testo il testo del campo.
+     * @param[in] nomeCampo il nome del campo per il messaggio.
+     * @return il valore intero.
+     * @throws IllegalArgumentException "<nomeCampo> non valido: deve essere un
+     *         numero intero".
+     */
+    private int convertiIntero(String testo, String nomeCampo) throws IllegalArgumentException {
+
+    }
+
+    /**
+     * @brief Salva l'archivio dopo una modifica (FI4.3).
+     *
+     * Chiama gestoreFile.salva(archivio); se viene lanciata IOException la
+     * mostra con Dialoghi.errore.
+     */
+    private void salva() {
+
+    }
+}

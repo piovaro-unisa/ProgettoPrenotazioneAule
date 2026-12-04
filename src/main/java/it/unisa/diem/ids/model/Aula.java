@@ -1,8 +1,8 @@
 /**
  * @file Aula.java
  * @brief Entità aula del dipartimento.
- * @author PietroIovaro
- * @version 1.0.1
+ * @author Pietro Iovaro
+ * @version 1.1
  */
 package it.unisa.diem.ids.model;
 
@@ -43,12 +43,12 @@ public class Aula {
      *         vincolo; il messaggio indica campo e vincolo.
      */
     public Aula(String codice, String nome, String edificio, int piano, int capienza) throws IllegalArgumentException {
-        //NECESSARIO VALIDATORE
+        String codiceValidato = Validatore.testoObbligatorio(codice, "Codice");
+        if(!codiceValidato.matches(FORMATO_CODICE)) {
+            throw new IllegalArgumentException("Formato di codice invalido");
+        }
+        aggiorna(nome, edificio, piano, capienza);
         this.codice = codice;
-        this.nome = nome;
-        this.edificio = edificio;
-        this.piano = piano;
-        this.capienza = capienza;
     }
     /** @return il codice identificativo, in maiuscolo. */
     public String getCodice() {
@@ -91,7 +91,15 @@ public class Aula {
      *         ED1.2–ED1.5.
      */
     public void aggiorna(String nome, String edificio, int piano, int capienza) throws IllegalArgumentException {
-        //NECESSARIO VALIDATORE
+        String nomeValidato = Validatore.testoObbligatorio(nome, "Nome");
+        String edificioValidato =  Validatore.testoObbligatorio(edificio, "Edificio");
+        if(capienza <= 0){
+            throw new IllegalArgumentException("Capienza: deve essere un intero maggiore di zero.");
+        }
+        this.nome = nomeValidato;
+        this.edificio = edificioValidato;
+        this.piano = piano;
+        this.capienza = capienza;
     }
 
     /**
