@@ -22,7 +22,7 @@ import java.util.*;
  * 
  * @invariant Non esistono due docenti con la stessa e-mail (FI2.2).
  */
-public class ElencDocenti {
+public class ElencoDocenti {
     
     private final Map<String, Docente> docenti = new TreeMap<>(); ///< Docenti indicizzati per e-mail (in minuscolo).
     

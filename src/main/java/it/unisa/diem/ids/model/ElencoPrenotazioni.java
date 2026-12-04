@@ -2,7 +2,7 @@
  * @file ElencoPrenotazioni.java
  * @brief Insieme delle prenotazioni e regole su conflitti e ricorrenze.
  * @author rosaleporace
- * @version 1.0.1
+ * @version 1.0.2
  */
 package it.unisa.diem.ids.model;
 
@@ -66,7 +66,17 @@ public class ElencoPrenotazioni {
      */
     public void inserisciSingola(Aula aula, Docente docente, TipoAttivita tipo, String denominazione,
                                  LocalDate data, LocalTime inizio, LocalTime fine) throws ConflittoException {
-        //Da implementare
+        //Da implementare, c'è bisogno di implementare prima trovaConflitti
+        // Ciao Rosa sono Greta mentre vedevo la dipendenza con la classe ConflittoException
+        //ho visto che mi serviva di questa classe, pensavo mi servisse trovaConfliti
+        //in realtà serve a te come nel seguente esempio:
+        //Prenotazione candidata = new Prenotazione(aula, docente, tipo, denominazione,
+        //                                   data, inizio, fine, Prenotazione.NESSUNA_SERIE);
+        //List<Prenotazione> conflitti = trovaConflitti(candidata);  
+        //if (!conflitti.isEmpty()) {
+            //throw new ConflittoException(conflitti); ///< a me in ConflittoException arriva questo
+        //}
+        //prenotazioni.add(candidata);
     }
 
     /**
