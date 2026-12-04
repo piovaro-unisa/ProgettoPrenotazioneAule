@@ -25,15 +25,14 @@ import javafx.scene.control.ButtonBar.ButtonData;
  * classe non ha stato: non c'è nessuna area dati comune.
  */
 public class Dialoghi {
-  /** Risposta alla domanda sulla cancellazione di un'occorrenza di una serie. */
-    public enum SceltaSerie {
+
+    public enum SceltaSerie { ///< Risposta alla domanda sulla cancellazione di un'occorenza di una serie.
         SOLO_QUESTA, ///< Cancellare solo l'occorenza selezionata (UC16).
         TUTTE_FUTURE, ///< Cancallare l'occorenza selezionata e tutte le successive (UC17).
         ANNULLA ///< Non cancellare nulla.
     }
 
-    /** Classe di sole funzioni statiche: non si istanzia. */
-    private Dialoghi() {
+    private Dialoghi() { ///< Classe di sole funzioni statiche: non si istanzia.
     }
 
     /**
