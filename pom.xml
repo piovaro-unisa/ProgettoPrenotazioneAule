@@ -4,14 +4,20 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>it.unisa.diem.ids</groupId>
-    <artifactId>PrenotazioneAule</artifactId>
+    <groupId>it.unisa.diem</groupId>
+    <artifactId>ids</artifactId>
     <version>0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>PrenotazioneAule</name>
 
     <properties>
-        <maven.compiler.source>8</maven.compiler.source>
-        <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Java 8: "1.8" e' la forma accettata da qualunque JDK 8 e da tutte le versioni del compiler plugin -->
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <!-- Classe main: usata da NetBeans (Run), da exec:java e dal manifest del jar -->
         <exec.mainClass>it.unisa.diem.ids.controller.Main</exec.mainClass>
     </properties>
 
@@ -25,10 +31,28 @@
         </dependency>
     </dependencies>
 
-    <name>PrenotazioneAule</name>
     <build>
         <plugins>
-            <!-- mvn compile exec:java  avvia l'applicazione -->
+            <!-- Compilazione per Java 8 (versione fissata, cosi' NetBeans non usa quella di default di Maven) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                </configuration>
+            </plugin>
+
+            <!-- Esecuzione dei test JUnit 4 (Test File / Test Project in NetBeans) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+
+            <!-- Run da NetBeans (exec:exec) e da riga di comando: mvn compile exec:java -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
@@ -37,7 +61,8 @@
                     <mainClass>${exec.mainClass}</mainClass>
                 </configuration>
             </plugin>
-            <!-- Inserisce la mainClass nel manifest del jar -->
+
+            <!-- Inserisce la mainClass nel manifest del jar (java -jar target/ids-0.1-SNAPSHOT.jar) -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
