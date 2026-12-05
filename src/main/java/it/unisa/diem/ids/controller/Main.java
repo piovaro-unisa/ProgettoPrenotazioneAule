@@ -1,17 +1,84 @@
-package it.unisa.diem.ids.controller;
-import it.unisa.diem.ids.model.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.lang.*;
+/**
+ * @file Main.java
+ * @brief Punto di avvio dell'applicazione JavaFX.
+ * @version 1.0
+ * @author gretamatarazzo
+ */
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
+package it.unisa.diem.ids.controller;
+import java.io.IOException;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.stage.Stage;
+import java.net.URL;
+
+/**
+ * @brief Avvia l'applicazione (UC18): crea il model, carica le tre viste FXML e
+ *        collega i controller.
+ *
+ * Sta nel package controller perché è il controller dell'avvio: è l'unica
+ * classe che conosce insieme model, view e controller.
+ */
+public class Main extends Application {
+    
+    private static final String FILE_ARCHIVIO = "archivio.txt"; ///<File dell'archivio, creato nella cartella da cui si avvia il programma (ED4.1).
+    private static final String PERCORSO_VISTE = "/it/unisa/diem/ids/view/"; ///<Cartella delle viste dentro src/main/resources.
+    private static final String TITOLO = "Prenotazione aule"; ///<Titolo della finestra principale.
+
+    /**
+     * @brief Crea e mostra la finestra principale.
+     *
+     * 1. Crea Archivio(Clock.systemDefaultZone()) e GestoreFile(FILE_ARCHIVIO)
+     *    e chiama carica(). Se lancia IOException: Dialoghi.errore(...),
+     *    Platform.exit() e return, senza salvare nulla (FI4.4, UC18-3a).
+     * 2. Carica VistaAule.fxml, VistaDocenti.fxml e VistaPrenotazioni.fxml con
+     *    caricaVista e chiama setModel(archivio, gestoreFile) su ogni
+     *    controller.
+     * 3. Crea un TabPane con le schede Aule, Docenti, Prenotazioni (IU1.1).
+     *    Aggiunge un listener a getSelectionModel().selectedItemProperty() che
+     *    chiama aggiorna() del controller della scheda selezionata.
+     * 4. Imposta Scene e titolo e mostra lo Stage.
+     *
+     * @param[in] stage la finestra principale fornita da JavaFX.
+     * @throws Exception se una vista FXML non può essere caricata.
+     */
+    @Override
+    public void start(Stage stage) throws Exception {
+        //da implementare
+    }
+
+    /**
+     * @brief Carica una vista FXML.
+     *
+     * new FXMLLoader(getClass().getResource(PERCORSO_VISTE + nomeFile)), poi
+     * load(). Restituisce il loader, da cui si ottengono getRoot() e
+     * getController(). Le tre viste si caricano allo stesso modo (DRY).
+     *
+     * @param[in] nomeFile nome del file, es. "VistaAule.fxml".
+     * @return il loader dopo load().
+     * @throws IOException se il file non esiste o non è valido.
+     */
+    private FXMLLoader caricaVista(String nomeFile) throws IOException {
+        
+        URL posizione = getClass().getResource(PERCORSO_VISTE + nomeFile);
+        
+        if (posizione == null) {
+            throw new IOException("Vista non trovata: " + PERCORSO_VISTE + nomeFile);
+        }
+        
+        FXMLLoader loader = new FXMLLoader(posizione);
+        loader.load();
+        return loader;
+    }
+    
+    /**
+     * @brief Avvia JavaFX.
+     * @param[in] args argomenti da riga di comando, passati a launch();
+     *            l'applicazione non ne usa nessuno, ma aggiunti per convenzione
+     *            JavaFX e per far si che la JVM riconosca il main come punto
+     *            di avvio
+     */
     public static void main(String[] args) {
-            System.out.println("Prova a vedere se va");
-            System.out.println("PROVAGIT!");
-            System.out.println("ProvaNetBeans");
-            System.out.println("Il fetch/pull/push funziona");
-            System.out.println("Prova di Rosa Leporace");
+        launch(args);
     }
 }
