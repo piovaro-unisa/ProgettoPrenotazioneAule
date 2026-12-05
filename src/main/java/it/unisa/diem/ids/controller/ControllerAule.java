@@ -8,16 +8,51 @@ package it.unisa.diem.ids.controller;
 
 import it.unisa.diem.ids.model.*;
 import it.unisa.diem.ids.persistenza.*;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.VBox;
 
 public class ControllerAule {
     private static final String CRITERIO_NOME = "Nome"; ///< Voce del cambio criterio del nome
     private static final String CRITERIO_CODICE = "Codice"; ///< Voce del cambio criterio del codice
     private static final String CRITERIO_CAPIENZA = "Capienza minima"; ///< Voce del cambio criterio della capienza
 
+    @FXML
+    private TableView<Aula> tabella;
+    @FXML
+    private ComboBox<String> cmbCriterio;
+    @FXML
+    private TextField txtRicerca;
+    @FXML
+    private TableColumn<Aula, String> colCodice;
+    @FXML
+    private TableColumn<Aula, String> colNome;
+    @FXML
+    private TableColumn<Aula, String> colEdificio;
+    @FXML
+    private TableColumn<Aula, String> colPiano;
+    @FXML
+    private TableColumn<Aula, String> colCapienza;
+    @FXML
+    private VBox boxModulo;
+    @FXML
+    private TextField txtCodice;
+    @FXML
+    private TextField txtNome;
+    @FXML
+    private TextField txtEdificio;
+    @FXML
+    private TextField txtPiano;
+    @FXML
+    private TextField txtCapienza;
+    @FXML
+    private Label lblStato;
+
     private Archivio archivio;
     private GestoreFile gestoreFile;
     private Aula inModifica; ///< Aula in modifica nel form; null se il form è in modalità "Nuovo".
-    private ModalitaSelezione modalita;//AGGIUGERE INIZIALIZZAZIONE ///< Operazione in attesa che l'impiegato scelga una riga della tabella.
+    private ModalitaSelezione modalita = ModalitaSelezione.NESSUNA;///< Operazione in attesa che l'impiegato scelga una riga della tabella.
 
     /**
      * @brief Inizializzazione chiamata da FXMLLoader dopo il caricamento della
@@ -28,8 +63,19 @@ public class ControllerAule {
      * tabella.getSelectionModel().selectedItemProperty() che, quando
      * l'impiegato sceglie una riga (valore non null), chiama onRigaScelta.
      */
+    @FXML
     private void initialize() {
-
+        colCodice.setCellValueFactory(new PropertyValueFactory<>("codice"));
+        colNome.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        colEdificio.setCellValueFactory(new PropertyValueFactory<>("edificio"));
+        colPiano.setCellValueFactory(new PropertyValueFactory<>("piano"));
+        colCapienza.setCellValueFactory(new PropertyValueFactory<>("capienza"));
+        cmbCriterio.getItems().setAll(CRITERIO_NOME, CRITERIO_CODICE, CRITERIO_CAPIENZA);
+        cmbCriterio.getSelectionModel().selectFirst();
+        tabella.getSelectionModel().selectedItemProperty().addListener((obs, prima, scelta) -> {
+            if (scelta != null)
+                onRigaScelta(scelta);
+        });
     }
     /**
      * @brief Collega il controller ai dati; chiamato da Main dopo il
@@ -61,6 +107,7 @@ public class ControllerAule {
      * NESSUNA), svuota i campi, abilita boxModulo e txtCodice e imposta
      * inModifica a null.
      */
+    @FXML
     private void onNuovo() {
 
     }
@@ -74,6 +121,7 @@ public class ControllerAule {
      * nella tabella l'aula da modificare". Il form viene compilato da
      * onRigaScelta.
      */
+    @FXML
     private void onModifica() {
 
     }
@@ -87,6 +135,7 @@ public class ControllerAule {
      * IllegalArgumentException mostra il messaggio con Dialoghi.errore e
      * lascia il form compilato (UC1-4a, UC1-4b, UC2-4a).
      */
+    @FXML
     private void onSalva() {
 
     }
@@ -95,6 +144,7 @@ public class ControllerAule {
      *        Modifica o Cancella in attesa (modalita = NESSUNA), senza
      *        modificare l'archivio (UC1-3a, UC2-3a).
      */
+    @FXML
     private void onAnnulla() {
 
     }
@@ -107,6 +157,7 @@ public class ControllerAule {
      * lblStato "Scegli nella tabella l'aula da cancellare". La cancellazione
      * avviene in onRigaScelta.
      */
+    @FXML
     private void onCancella() {
 
     }
@@ -139,6 +190,7 @@ public class ControllerAule {
      * capienza non è un intero positivo mostra l'errore (UC5-1a); se non ci
      * sono risultati lo segnala con Dialoghi.informa (UC5-2a).
      */
+    @FXML
     private void onCerca() {
 
     }
@@ -146,6 +198,7 @@ public class ControllerAule {
     /**
      * @brief Torna all'elenco completo delle aule.
      */
+    @FXML
     private void onMostraTutte() {
 
     }
