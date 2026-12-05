@@ -2,7 +2,7 @@
  * @file ControllerAule.java
  * @brief Controller della sezione Aule (VistaAule.fxml).
  * @author Pietro Iovaro
- * @version 1.0
+ * @version 1.1
  */
 package it.unisa.diem.ids.controller;
 
@@ -14,6 +14,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
+
+import java.io.IOException;
 
 public class ControllerAule {
     private static final String CRITERIO_NOME = "Nome"; ///< Voce del cambio criterio del nome
@@ -248,6 +250,10 @@ public class ControllerAule {
      * mostra con Dialoghi.errore.
      */
     private void salva() {
-
+        try{
+            gestoreFile.salva(archivio);
+        }catch(IOException e){
+            Dialoghi.errore("Errore nel salvataggio, generato da " + e.getMessage());
+        }
     }
 }
