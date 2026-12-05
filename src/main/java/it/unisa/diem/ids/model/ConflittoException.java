@@ -7,7 +7,7 @@
 /**
  * @file ConflittoException.java
  * @brief Eccezione per le prenotazioni rifiutate a causa di sovrapposizioni.
- * @version 1.0
+ * @version 2.0
  * @author gretamatarazzo
  */
 package it.unisa.diem.ids.model;
@@ -35,5 +35,13 @@ public class ConflittoException extends Exception {
     public ConflittoException(List<Prenotazione> conflitti) {
         super("Prenotazione rifiutata: " + conflitti.size() + " conflitti trovati");
         this.conflitti = new ArrayList<>(conflitti);
+    }
+    
+    /**
+     * @brief Restituisce le prenotazioni in conflitto.
+     * @return una lista non modificabile.
+     */
+    public List<Prenotazione> getConflitti() {
+        return Collections.unmodifiableList(conflitti);
     }
 }
