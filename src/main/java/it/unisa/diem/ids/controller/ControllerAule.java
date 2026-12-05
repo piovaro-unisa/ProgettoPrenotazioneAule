@@ -8,6 +8,8 @@ package it.unisa.diem.ids.controller;
 
 import it.unisa.diem.ids.model.*;
 import it.unisa.diem.ids.persistenza.*;
+import it.unisa.diem.ids.view.Dialoghi;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -98,7 +100,11 @@ public class ControllerAule {
      * quando l'utente seleziona la scheda Aule.
      */
     public void aggiorna() {
-
+        txtRicerca.clear();
+        tabella.setItems(FXCollections.observableArrayList(archivio.getAule().getTutte()));
+        if (tabella.getItems().isEmpty()) {
+            lblStato.setText("Non ci sono aule registrate.");
+        }
     }
     /**
      * @brief Prepara il form per una nuova aula (UC1, passi 1–2).
@@ -109,7 +115,10 @@ public class ControllerAule {
      */
     @FXML
     private void onNuovo() {
-
+        onAnnulla();
+        boxModulo.setDisable(false);
+        txtCodice.requestFocus();
+        lblStato.setText("Compila i dati e premi Salva.");
     }
     /**
      * @brief Avvia la modifica: l'impiegato ha premuto Modifica e ora deve
@@ -123,7 +132,15 @@ public class ControllerAule {
      */
     @FXML
     private void onModifica() {
-
+        onAnnulla();
+        if (tabella.getItems().isEmpty()) {
+            Dialoghi.informa("Nessuna voce da modificare.");
+            return;
+        }
+        modalita = ModalitaSelezione.MODIFICA;
+        tabella.getSelectionModel().clearSelection();
+        tabella.requestFocus();
+        lblStato.setText("Scegli nella tabella l'aula da modificare.");
     }
     /**
      * @brief Registra il form (UC1 passi 3–5, UC2 passi 3–5).
@@ -146,7 +163,16 @@ public class ControllerAule {
      */
     @FXML
     private void onAnnulla() {
-
+        inModifica = null;
+        modalita = ModalitaSelezione.NESSUNA;
+        txtCodice.clear();
+        txtNome.clear();
+        txtEdificio.clear();
+        txtPiano.clear();
+        txtCapienza.clear();
+        txtCodice.setDisable(false);
+        boxModulo.setDisable(true);
+        lblStato.setText("Operazione annullata.");
     }
     /**
      * @brief Avvia la cancellazione: l'impiegato ha premuto Cancella e ora
