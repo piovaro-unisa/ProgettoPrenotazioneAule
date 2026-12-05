@@ -3,9 +3,83 @@
 <?import java.lang.*?>
 <?import java.util.*?>
 <?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1">
-    
-</AnchorPane>
+<!-- Sezione Docenti (UC6-UC10). Controller: ControllerDocenti. -->
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="it.unisa.diem.ids.controller.ControllerDocenti">
+
+    <!-- In alto: ricerca per cognome o e-mail (IU1.3) -->
+    <top>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <children>
+                <Label text="Cerca per:"/>
+                <ComboBox fx:id="cmbCriterio" prefWidth="140"/>
+                <TextField fx:id="txtRicerca" promptText="Cognome o e-mail" prefWidth="220"/>
+                <Button text="Cerca" onAction="#onCerca"/>
+                <Button text="Mostra tutti" onAction="#onMostraTutte"/>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- Al centro: tabella dei docenti, ordinata per cognome e nome (IU1.2) -->
+    <center>
+        <TableView fx:id="tabella">
+            <columns>
+                <TableColumn fx:id="colCognome" text="Cognome" prefWidth="150"/>
+                <TableColumn fx:id="colNome" text="Nome" prefWidth="150"/>
+                <TableColumn fx:id="colEmail" text="E-mail istituzionale" prefWidth="240"/>
+            </columns>
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+        </TableView>
+    </center>
+
+    <!-- A destra: form di inserimento e modifica (UC6, UC7) -->
+    <right>
+        <VBox fx:id="boxModulo" spacing="8" prefWidth="260" disable="true">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <children>
+                <Label text="Dati docente" style="-fx-font-weight: bold;"/>
+                <GridPane hgap="8" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="70"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <children>
+                        <Label text="E-mail" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtEmail" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Nome" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtNome" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Cognome" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCognome" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    </children>
+                </GridPane>
+                <HBox spacing="8">
+                    <children>
+                        <Button text="Salva" onAction="#onSalva"/>
+                        <Button text="Annulla" onAction="#onAnnulla"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </right>
+
+    <!-- In basso: pulsanti Nuovo, Modifica, Cancella (IU1.2) e stato.
+         Modifica e Cancella: prima il pulsante, poi la scelta della riga (UC2, UC3, UC7, UC8). -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding><Insets top="8" right="10" bottom="8" left="10"/></padding>
+            <children>
+                <Button text="Nuovo" onAction="#onNuovo"/>
+                <Button text="Modifica" onAction="#onModifica"/>
+                <Button text="Cancella" onAction="#onCancella"/>
+                <Label fx:id="lblStato" text="Pronto."/>
+            </children>
+        </HBox>
+    </bottom>
+
+</BorderPane>
