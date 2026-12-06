@@ -7,7 +7,7 @@
 /**
  * @file Docente.java
  * @brief Entità docente responsabile delle prenotazioni.
- * @version 1.0
+ * @version 1.1
  * @author gretamatarazzo
  */
 package it.unisa.diem.ids.model;
@@ -44,11 +44,14 @@ public class Docente implements Comparable<Docente>{
      *         formato valido; il messaggio indica campo e vincolo.
      */
     public Docente(String email, String nome, String cognome) {
-    
-        //Necessario Validatore per l'implementazione
-        this.email=email;
-        this.nome=nome;
-        this.cognome=cognome;
+        
+        String emailPulita = Validatore.testoObbligatorio(email, "Email");
+        if (!emailPulita.matches(FORMATO_EMAIL)) {
+            throw new IllegalArgumentException ("Forato email non valido: " + email);
+        }
+        
+        this.email=emailPulita.toLowerCase(Locale.ROOT);
+        aggiorna(nome, cognome);
         
     }
     
@@ -80,7 +83,11 @@ public class Docente implements Comparable<Docente>{
      */
     public void aggiorna(String nome, String cognome){
     
-        //Necessario Validatore per l'implementazione
+        String nomeValidato = Validatore.testoObbligatorio(nome, "Nome");
+        String cognomeValidato =  Validatore.testoObbligatorio(cognome, "Cognome");
+        
+        this.nome=nomeValidato;
+        this.cognome=cognomeValidato;
         
     }
     
