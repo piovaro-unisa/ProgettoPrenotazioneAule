@@ -89,8 +89,6 @@ public class Dialoghi {
      * @pre `conflitti != null && !conflitti.isEmpty()`
      */
     public static void mostraConflitti(List<Prenotazione> conflitti) {
-         assert conflitti != null && !conflitti.isEmpty();
-
         String messaggio = conflitti.size() + " conflitti rilevati:\n\n";
 
         for (Prenotazione p : conflitti) {

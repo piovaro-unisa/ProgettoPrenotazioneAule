@@ -2,7 +2,7 @@
  * @file ElencoPrenotazioni.java
  * @brief Insieme delle prenotazioni e regole su conflitti e ricorrenze.
  * @author rosaleporace
- * @version 1.0.2
+ * @version 1.0.3
  */
 package it.unisa.diem.ids.model;
 
@@ -12,6 +12,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
+import java.time.LocalDateTime;
 
 /**
  * @brief Gestisce tutte le prenotazioni: inserimento singolo e ricorrente
@@ -66,17 +67,16 @@ public class ElencoPrenotazioni {
      */
     public void inserisciSingola(Aula aula, Docente docente, TipoAttivita tipo, String denominazione,
                                  LocalDate data, LocalTime inizio, LocalTime fine) throws ConflittoException {
-        //Da implementare, c'è bisogno di implementare prima trovaConflitti
-        // Ciao Rosa sono Greta mentre vedevo la dipendenza con la classe ConflittoException
-        //ho visto che mi serviva di questa classe, pensavo mi servisse trovaConfliti
-        //in realtà serve a te come nel seguente esempio:
-        //Prenotazione candidata = new Prenotazione(aula, docente, tipo, denominazione,
-        //                                   data, inizio, fine, Prenotazione.NESSUNA_SERIE);
-        //List<Prenotazione> conflitti = trovaConflitti(candidata);  
-        //if (!conflitti.isEmpty()) {
-            //throw new ConflittoException(conflitti); ///< a me in ConflittoException arriva questo
-        //}
-        //prenotazioni.add(candidata);
+       Prenotazione candidata = new Prenotazione(aula, docente, tipo, denominazione,
+                data, inizio, fine, Prenotazione.NESSUNA_SERIE);
+        if (data.isBefore(LocalDate.now(orologio))) {
+            throw new IllegalArgumentException("Data non valida: non può precedere la data attuale");
+        }
+        List<Prenotazione> conflitti = trovaConflitti(candidata);
+        if (!conflitti.isEmpty()) {
+            throw new ConflittoException(conflitti);
+        }
+        prenotazioni.add(candidata);
     }
 
     /**
@@ -108,7 +108,28 @@ public class ElencoPrenotazioni {
     public void inserisciRicorrente(Aula aula, Docente docente, TipoAttivita tipo, String denominazione,
                                     LocalDate data, LocalTime inizio, LocalTime fine,
                                     LocalDate dataTermine) throws ConflittoException {
-        //Da implementare
+        if (data.isBefore(LocalDate.now(orologio))) {
+            throw new IllegalArgumentException("Data non valida: non può precedere la data attuale");
+        }
+        if (dataTermine.isBefore(data.plusDays(GIORNI_MINIMI_SERIE))) {
+            throw new IllegalArgumentException("Data di termine non valida: deve distare almeno 7 giorni dalla prima occorrenza");
+        }
+        if (prossimoIdSerie == Integer.MAX_VALUE) {
+            throw new IllegalStateException("Identificativi di serie esauriti");
+        }
+
+        List<Prenotazione> occorrenze = generaOccorrenze(aula, docente, tipo,
+                denominazione, data, inizio, fine, dataTermine, prossimoIdSerie);
+        List<Prenotazione> conflitti = new ArrayList<>();
+        for (Prenotazione candidata : occorrenze) {
+            conflitti.addAll(trovaConflitti(candidata));
+        }
+        if (!conflitti.isEmpty()) {
+            throw new ConflittoException(conflitti);
+        }
+
+        prenotazioni.addAll(occorrenze);
+        prossimoIdSerie++;
     }
 
     /**
@@ -118,7 +139,7 @@ public class ElencoPrenotazioni {
      * @return le prenotazioni in conflitto (lista vuota se nessuna).
      */
     public List<Prenotazione> trovaConflitti(Prenotazione candidata) {
-        //Da implementare
+         return filtra(p -> candidata.isInConflittoCon(p));
     }
 
     /**
@@ -132,7 +153,12 @@ public class ElencoPrenotazioni {
      *         all'intervallo.
      */
     public boolean isAulaLibera(Aula aula, LocalDate data, LocalTime inizio, LocalTime fine) {
-        //Da implementare
+       for (Prenotazione p : prenotazioni) {
+            if (p.getAula().equals(aula) && p.siSovrappone(data, inizio, fine)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -142,7 +168,7 @@ public class ElencoPrenotazioni {
      * @return true se il suo inizio non è successivo a `LocalDateTime.now(orologio)`.
      */
     public boolean isIniziata(Prenotazione prenotazione) {
-        //Da implementare
+        return !prenotazione.getInizio().isAfter(LocalDateTime.now(orologio));
     }
 
     /**
@@ -154,7 +180,7 @@ public class ElencoPrenotazioni {
      *       serie restano.
      */
     public void rimuovi(Prenotazione prenotazione) {
-        //Da implementare
+        prenotazioni.remove(prenotazione);
     }
 
     /**
@@ -166,7 +192,8 @@ public class ElencoPrenotazioni {
      *         successivo a quello di prenotazione (compresa prenotazione).
      */
     public int contaOccorrenzeFuture(Prenotazione prenotazione) {
-        //Da implementare
+        return filtra(p -> p.getIdSerie() == prenotazione.getIdSerie()
+                && !p.getInizio().isBefore(prenotazione.getInizio())).size();
     }
 
     /**
@@ -178,7 +205,10 @@ public class ElencoPrenotazioni {
      * @return il numero di occorrenze cancellate.
      */
     public int rimuoviOccorrenzeFuture(Prenotazione prenotazione) {
-        //Da implementare
+        List<Prenotazione> daRimuovere = filtra(p -> p.getIdSerie() == prenotazione.getIdSerie()
+                && !p.getInizio().isBefore(prenotazione.getInizio()));
+        prenotazioni.removeAll(daRimuovere);
+        return daRimuovere.size();
     }
 
     /**
@@ -186,7 +216,7 @@ public class ElencoPrenotazioni {
      * @return una nuova lista ordinata per data e ora di inizio.
      */
     public List<Prenotazione> getTutte() {
-        //Da implementare
+         return filtra(p -> true);
     }
 
     /**
@@ -196,7 +226,7 @@ public class ElencoPrenotazioni {
      * @return una nuova lista ordinata per data e ora di inizio.
      */
     public List<Prenotazione> filtraPerAula(Aula aula) {
-        //Da implementare
+        return filtra(p -> p.getAula().equals(aula));
     }
 
     /**
@@ -206,7 +236,7 @@ public class ElencoPrenotazioni {
      * @return una nuova lista ordinata per data e ora di inizio.
      */
     public List<Prenotazione> filtraPerDocente(Docente docente) {
-        //Da implementare
+        return filtra(p -> p.getDocente().equals(docente));
     }
 
     /**
@@ -217,7 +247,9 @@ public class ElencoPrenotazioni {
      * @return il numero di prenotazioni cancellate.
      */
     public int rimuoviPerAula(Aula aula) {
-        //Da implementare
+        List<Prenotazione> daRimuovere = filtraPerAula(aula);
+        prenotazioni.removeAll(daRimuovere);
+        return daRimuovere.size();
     }
 
     /**
@@ -228,7 +260,9 @@ public class ElencoPrenotazioni {
      * @return il numero di prenotazioni cancellate.
      */
     public int rimuoviPerDocente(Docente docente) {
-        //Da implementare
+        List<Prenotazione> daRimuovere = filtraPerDocente(docente);
+        prenotazioni.removeAll(daRimuovere);
+        return daRimuovere.size();
     }
 
     /**
@@ -245,7 +279,16 @@ public class ElencoPrenotazioni {
      *         già caricata (il file è corrotto).
      */
     public void aggiungiDaArchivio(Prenotazione prenotazione) {
-        //Da implementare
+        if (!trovaConflitti(prenotazione).isEmpty()) {
+            throw new IllegalArgumentException("Prenotazione non valida: sovrapposizione con una prenotazione già caricata");
+        }
+        if (prenotazione.getIdSerie() == Integer.MAX_VALUE) {
+            throw new IllegalArgumentException("Identificativo di serie non valido: non permette di generare un identificativo successivo");
+        }
+        prenotazioni.add(prenotazione);
+        if (prenotazione.getIdSerie() >= prossimoIdSerie) {
+            prossimoIdSerie = prenotazione.getIdSerie() + 1;
+        }
     }
 
     /**
@@ -255,7 +298,18 @@ public class ElencoPrenotazioni {
     private List<Prenotazione> generaOccorrenze(Aula aula, Docente docente, TipoAttivita tipo,
                                                 String denominazione, LocalDate data, LocalTime inizio,
                                                 LocalTime fine, LocalDate dataTermine, int idSerie) {
-       //Da implementare
+        List<Prenotazione> occorrenze = new ArrayList<>();
+        LocalDate giorno = data;
+        while (!giorno.isAfter(dataTermine)) {
+            occorrenze.add(new Prenotazione(aula, docente, tipo, denominazione,
+                    giorno, inizio, fine, idSerie));
+            // Non si genera una data oltre il termine della serie.
+            if (giorno.isAfter(dataTermine.minusWeeks(1))) {
+                break;
+            }
+            giorno = giorno.plusWeeks(1);
+        }
+        return occorrenze;
     }
 
     /**
@@ -264,6 +318,13 @@ public class ElencoPrenotazioni {
      * @return una nuova lista, ordinata, delle prenotazioni che la soddisfano.
      */
     private List<Prenotazione> filtra(Predicate<Prenotazione> criterio) {
-        //Da implementare
+        List<Prenotazione> risultato = new ArrayList<>();
+        for (Prenotazione p : prenotazioni) {
+            if (criterio.test(p)) {
+                risultato.add(p);
+            }
+        }
+        risultato.sort((p1, p2) -> p1.compareTo(p2));
+        return risultato;
     }
 }
