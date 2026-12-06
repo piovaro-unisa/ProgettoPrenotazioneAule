@@ -2,7 +2,7 @@
  * @file ControllerAule.java
  * @brief Controller della sezione Aule (VistaAule.fxml).
  * @author Pietro Iovaro
- * @version 1.1
+ * @version 1.2
  */
 package it.unisa.diem.ids.controller;
 
@@ -16,6 +16,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
+import java.util.*;
 
 public class ControllerAule {
     private static final String CRITERIO_NOME = "Nome"; ///< Voce del cambio criterio del nome
@@ -156,7 +157,39 @@ public class ControllerAule {
      */
     @FXML
     private void onSalva() {
-
+        if(boxModulo.isDisable()) {
+            return;
+        }
+        try{
+            int piano = convertiIntero(txtPiano.getText(), "Piano");
+            int capienza = convertiIntero(txtCapienza.getText(), "Capienza");
+            if(inModifica == null) {
+                Aula aula = new Aula(txtCodice.getText(), txtNome.getText(), txtEdificio.getText(), piano, capienza);
+                archivio.getAule().aggiungi(aula);
+                try{
+                    salva();
+                }catch (IOException e){
+                    archivio.getAule().rimuovi(aula);
+                    throw e;
+                }
+            } else {
+                Aula prec = new Aula(inModifica.getCodice(), inModifica.getNome(), inModifica.getEdificio(), piano, capienza);
+                inModifica.aggiorna(txtNome.getText(), txtEdificio.getText(), piano, capienza);
+                try{
+                    salva();
+                }catch (IOException e){
+                    inModifica.aggiorna(prec.getNome(), prec.getEdificio(), piano, capienza);
+                    throw e;
+                }
+            }
+            aggiorna();
+            onAnnulla();
+            lblStato.setText("Dati salvati.");
+        }catch (IllegalArgumentException e){
+            Dialoghi.errore(e.getMessage());
+        }catch (IOException e){
+            Dialoghi.errore("Impossibile salvare l'archivio: " + e.getMessage());
+        }
     }
     /**
      * @brief Svuota il form, disabilita boxModulo e annulla un'eventuale
@@ -187,7 +220,15 @@ public class ControllerAule {
      */
     @FXML
     private void onCancella() {
-
+        onAnnulla();
+        if(tabella.getItems().isEmpty()) {
+            Dialoghi.informa("Nessuna voce da cancellare.");
+            return;
+        }
+        modalita = ModalitaSelezione.CANCELLAZIONE;
+        tabella.getSelectionModel().clearSelection();
+        tabella.requestFocus();
+        lblStato.setText("Scegli nella tabella l'aula da cancellare.");
     }
     /**
      * @brief Esegue l'operazione in attesa sull'aula scelta nella tabella.
@@ -209,7 +250,39 @@ public class ControllerAule {
      * @pre `aula != null`
      */
     private void onRigaScelta(Aula aula) {
-
+        ModalitaSelezione azione = modalita;
+        modalita = ModalitaSelezione.NESSUNA;
+        if(azione == ModalitaSelezione.MODIFICA) {
+            inModifica = aula;
+            txtCodice.setText(aula.getCodice());
+            txtNome.setText(aula.getNome());
+            txtEdificio.setText(aula.getEdificio());
+            txtPiano.setText(Integer.toString(aula.getPiano()));
+            txtCapienza.setText(Integer.toString(aula.getCapienza()));
+            txtCodice.setDisable(true);
+            boxModulo.setDisable(false);
+            lblStato.setText("Aggiorna i dati e premi Salva.");
+        } else if(azione == ModalitaSelezione.CANCELLAZIONE) {
+            List<Prenotazione> associate = archivio.getPrenotazioni().filtraPerAula(aula);
+            if(!Dialoghi.conferma("Cancellare " + aula + " e " +
+                    "le prenotazioni associate (" + associate.size() + ")?")){
+                lblStato.setText("Cancellazione annullata.");
+                return;
+            }
+            int rimosse = archivio.rimuoviAula(aula);
+            try{
+                salva();
+                aggiorna();
+                lblStato.setText("Cancellazione completata. Prenotazioni rimosse: " + rimosse);
+            } catch(IOException e){
+                archivio.getAule().aggiungi(aula);
+                for (Prenotazione p : associate) {
+                    archivio.getPrenotazioni().aggiungiDaArchivio(p);
+                }
+                lblStato.setText("Cancellazione annullata.");
+                Dialoghi.errore("Impossibile salvare l'archivio: " + e.getMessage());
+            }
+        }
     }
     /**
      * @brief Esegue la ricerca scelta in cmbCriterio (UC5).
@@ -220,7 +293,39 @@ public class ControllerAule {
      */
     @FXML
     private void onCerca() {
+        String testo = txtRicerca.getText().trim();
+        try{
+            List<Aula> ris;
+            if(testo.isEmpty()){
+                ris = archivio.getAule().getTutte();
+            } else {
+                switch (cmbCriterio.getValue()) {
+                    case CRITERIO_CODICE:
+                        Aula aula = archivio.getAule().cercaPerCodice(testo);
+                        ris = new ArrayList<>();
+                        if(aula != null) {
+                            ris.add(aula);
+                        }
+                        break;
 
+                    case CRITERIO_CAPIENZA:
+                        int capienza = convertiIntero(txtCapienza.getText(), "Capienza");
+                        ris = archivio.getAule().cercaPerCapienzaMinima(capienza);
+                        break;
+
+                    default:
+                        ris = archivio.getAule().cercaPerNome(testo);
+                }
+            }
+            tabella.getItems().setAll(ris);
+            lblStato.setText("Risulati: " + ris.size());
+
+            if(ris.isEmpty()) {
+                Dialoghi.informa("Nessuna aula corrisponde alla ricerca");
+            }
+        } catch(IllegalArgumentException e){
+            Dialoghi.errore(e.getMessage());
+        }
     }
 
     /**
@@ -228,7 +333,8 @@ public class ControllerAule {
      */
     @FXML
     private void onMostraTutte() {
-
+        aggiorna();
+        lblStato.setText("Elenco completo");
     }
 
     /**
@@ -240,20 +346,21 @@ public class ControllerAule {
      *         numero intero".
      */
     private int convertiIntero(String testo, String nomeCampo) throws IllegalArgumentException {
-
+        try{
+            return Integer.parseInt(testo.trim());
+        } catch (NumberFormatException e){
+            throw new IllegalArgumentException(nomeCampo + ": inserire un numero intero");
+        }
     }
 
     /**
      * @brief Salva l'archivio dopo una modifica (FI4.3).
      *
-     * Chiama gestoreFile.salva(archivio); se viene lanciata IOException la
-     * mostra con Dialoghi.errore.
+     * Chiama gestoreFile.salva(archivio); se viene lanciata IOException viene rilanciata al chiamante
+     * (Necessario gestire l'eccezione)
+     * @throws IOException il chiamante ripristina i dati e mostra il messaggio
      */
-    private void salva() {
-        try{
-            gestoreFile.salva(archivio);
-        }catch(IOException e){
-            Dialoghi.errore("Errore nel salvataggio, generato da " + e.getMessage());
-        }
+    private void salva() throws IOException {
+        gestoreFile.salva(archivio);
     }
 }
