@@ -7,14 +7,25 @@
 /**
  * @file ControllerDocenti.java
  * @brief Controller della sezione Docenti (VistaDocenti.fxml).
- * @version 1.0
+ * @version 1.1
  * @author gretamatarazzo
  */
 package it.unisa.diem.ids.controller;
 import it.unisa.diem.ids.model.*;
 import it.unisa.diem.ids.persistenza.*;
+import it.unisa.diem.ids.view.Dialoghi;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.*;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.layout.VBox;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
  * @brief Gestisce i casi d'uso UC6–UC10: riceve gli eventi da
@@ -24,6 +35,18 @@ public class ControllerDocenti {
 
     private static final String CRITERIO_COGNOME = "Cognome"; ///< Voce di cambio criterio.
     private static final String CRITERIO_EMAIL = "E-mail"; ///< Voce di cambio criterio.
+    
+    @FXML private TableView<Docente> tabella;
+    @FXML private TableColumn<Docente, String> colEmail;
+    @FXML private TableColumn<Docente, String> colNome;
+    @FXML private TableColumn<Docente, String> colCognome;
+    @FXML private ComboBox<String> cmbCriterio;
+    @FXML private TextField txtRicerca;
+    @FXML private TextField txtEmail;
+    @FXML private TextField txtNome;
+    @FXML private TextField txtCognome;
+    @FXML private Label lblStato;
+    @FXML private VBox boxModulo; ///< Riquadro del form: disabilitato finché non si preme Nuovo (o Modifica).
 
     private Archivio archivio;
     private GestoreFile gestoreFile;
@@ -37,7 +60,17 @@ public class ControllerDocenti {
      */
     @FXML
     private void initialize() {
-        //da implementare
+        colCognome.setCellValueFactory( new PropertyValueFactory<>("Cognome"));
+        colNome.setCellValueFactory( new PropertyValueFactory<>("Nome"));
+        colEmail.setCellValueFactory( new PropertyValueFactory<>("Email"));
+        
+        cmbCriterio.getItems().setAll(CRITERIO_COGNOME, CRITERIO_EMAIL);
+        cmbCriterio.getSelectionModel().selectFirst();
+        
+        tabella.getSelectionModel().selectedItemProperty().addListener((obs, prima, scelta) -> {
+            if (scelta != null)
+                onRigaScelta(scelta);
+        });
     }
 
     /**
@@ -58,7 +91,12 @@ public class ControllerDocenti {
      *        nome da getTutti() (UC9). Se è vuoto lo segnala (UC9-2a).
      */
     public void aggiorna() {
-        //da implementare
+        
+        txtRicerca.clear();
+        tabella.setItems(FXCollections.observableArrayList(archivio.getDocenti().getTutti()));
+        if (tabella.getItems().isEmpty()) {
+            lblStato.setText("Non ci sono docenti registrati.");
+        }
     }
 
     /**
@@ -68,7 +106,11 @@ public class ControllerDocenti {
      */
     @FXML
     private void onNuovo() {
-        //da implementare
+        
+        onAnnulla();
+        boxModulo.setDisable(false);
+        txtEmail.requestFocus();
+        lblStato.setText("Compila i dati e premi Salva.");
     }
 
     /**
@@ -79,7 +121,18 @@ public class ControllerDocenti {
      */
     @FXML
     private void onModifica() {
-        //da implementare
+        
+        onAnnulla();
+        
+        if (tabella.getItems().isEmpty()) {
+            Dialoghi.informa("Nessuna voce da modificare.");
+            return;
+        }
+        
+        modalita = ModalitaSelezione.MODIFICA;
+        tabella.getSelectionModel().clearSelection();
+        tabella.requestFocus();
+        lblStato.setText("Scegli nella tabella il docente da modificare.");
     }
 
     /**
@@ -90,7 +143,41 @@ public class ControllerDocenti {
      */
     @FXML
     private void onSalva() {
-        //da implementare
+        
+        if(boxModulo.isDisable()) {
+            return;
+        }
+        
+        try{
+            if(inModifica == null) {
+                Docente docente = new Docente(txtEmail.getText(), txtNome.getText(), txtCognome.getText());
+                archivio.getDocenti().aggiungi(docente);
+                try{
+                    salva();
+                }catch (IOException e){
+                    archivio.getDocenti().rimuovi(docente);
+                    throw e;
+                }
+            } else {
+                Docente prec = new Docente(inModifica.getEmail(), inModifica.getNome(), inModifica.getCognome());
+                inModifica.aggiorna(txtNome.getText(), txtCognome.getText());
+                try{
+                    salva();
+                }catch (IOException e){
+                    inModifica.aggiorna(prec.getNome(), prec.getCognome());
+                    throw e;
+                }
+            }
+            
+            aggiorna();
+            onAnnulla();
+            lblStato.setText("Dati salvati.");
+            
+        }catch (IllegalArgumentException e){
+            Dialoghi.errore(e.getMessage());
+        }catch (IOException e){
+            Dialoghi.errore("Impossibile salvare l'archivio: " + e.getMessage());
+        }
     }
 
     /**
@@ -100,7 +187,15 @@ public class ControllerDocenti {
      */
     @FXML
     private void onAnnulla() {
-        //da implementare
+        inModifica = null;
+        modalita = ModalitaSelezione.NESSUNA;
+        txtNome.clear();
+        txtCognome.clear();
+        txtEmail.clear();
+        txtEmail.setDisable(false);
+        boxModulo.setDisable(true);
+        
+        lblStato.setText("Operazione annullata.");
     }
 
     /**
@@ -111,7 +206,18 @@ public class ControllerDocenti {
      */
     @FXML
     private void onCancella() {
-        //da implementare
+        
+        onAnnulla();
+        
+        if(tabella.getItems().isEmpty()) {
+            Dialoghi.informa("Nessuna voce da cancellare.");
+            return;
+        }
+        
+        modalita = ModalitaSelezione.CANCELLAZIONE;
+        tabella.getSelectionModel().clearSelection();
+        tabella.requestFocus();
+        lblStato.setText("Scegli nella tabella il docente da cancellare.");
     }
 
     /**
@@ -131,7 +237,45 @@ public class ControllerDocenti {
      * @pre `docente != null`
      */
     private void onRigaScelta(Docente docente) {
-        //da implementare
+        
+        ModalitaSelezione azione = modalita;
+        modalita = ModalitaSelezione.NESSUNA;
+        
+        if(azione == ModalitaSelezione.MODIFICA) {
+            
+            inModifica = docente;
+            txtEmail.setText(docente.getEmail());
+            txtNome.setText(docente.getNome());
+            txtCognome.setText(docente.getCognome());
+            txtEmail.setDisable(true);
+            boxModulo.setDisable(false);
+            lblStato.setText("Aggiorna i dati e premi Salva.");
+        } else if(azione == ModalitaSelezione.CANCELLAZIONE) {
+            
+            List<Prenotazione> associate = archivio.getPrenotazioni().filtraPerDocente(docente);
+            
+            if(!Dialoghi.conferma("Cancellare " + docente + " e le prenotazioni associate (" + associate.size() + ")?")){
+                lblStato.setText("Cancellazione annullata.");
+                return;
+            }
+            
+            int rimosse = archivio.rimuoviDocente(docente);
+            
+            try{
+                salva();
+                aggiorna();
+                lblStato.setText("Cancellazione completata. Prenotazioni rimosse: " + rimosse);
+            } catch(IOException e){
+                archivio.getDocenti().aggiungi(docente);
+                
+                for (Prenotazione p : associate) {
+                    archivio.getPrenotazioni().aggiungiDaArchivio(p);
+                }
+                
+                lblStato.setText("Cancellazione annullata.");
+                Dialoghi.errore("Impossibile salvare l'archivio: " + e.getMessage());
+            }
+        }
     }
 
     /**
@@ -140,17 +284,43 @@ public class ControllerDocenti {
      */
     @FXML
     private void onCerca() {
-        //da implementare
+        
+    String testo = txtRicerca.getText().trim();
+    
+        List<Docente> risultato;
+        if(testo.isEmpty()){
+            risultato = archivio.getDocenti().getTutti();
+        } else {
+            if (cmbCriterio.getValue().equalsIgnoreCase(CRITERIO_EMAIL)) {
+                    
+                Docente docente = archivio.getDocenti().cercaPerEmail(testo);
+                risultato = new ArrayList<>();
+                if(docente != null) {
+                    risultato.add(docente);
+                }
+                    
+            } else {
+                risultato = archivio.getDocenti().cercaPerCognome(testo);
+            }
+        }
+            
+        tabella.getItems().setAll(risultato);
+        lblStato.setText("Risulati: " + risultato.size());
+
+        if(risultato.isEmpty()) {
+            Dialoghi.informa("Nessun docente corrisponde alla ricerca");
+        }
     }
 
     /** @brief Torna all'elenco completo dei docenti. */
     @FXML
     private void onMostraTutte() {
-        //da implementare
+        aggiorna();
+        lblStato.setText("Elenco completo");
     }
 
     /** @brief Salva l'archivio; un'IOException va a Dialoghi.errore (FI4.3). */
-    private void salva() {
-        //da implementare
+    private void salva() throws IOException{
+        gestoreFile.salva(archivio);
     }
 }
