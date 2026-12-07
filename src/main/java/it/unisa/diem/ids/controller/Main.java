@@ -1,16 +1,25 @@
 /**
  * @file Main.java
  * @brief Punto di avvio dell'applicazione JavaFX.
- * @version 1.0
+ * @version 1.1
  * @author gretamatarazzo
  */
 
 package it.unisa.diem.ids.controller;
+import it.unisa.diem.ids.model.Archivio;
+import it.unisa.diem.ids.persistenza.GestoreFile;
+import it.unisa.diem.ids.view.Dialoghi;
 import java.io.IOException;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
 import java.net.URL;
+import java.time.Clock;
+import javafx.application.Platform;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 
 /**
  * @brief Avvia l'applicazione (UC18): crea il model, carica le tre viste FXML e
@@ -24,6 +33,8 @@ public class Main extends Application {
     private static final String FILE_ARCHIVIO = "archivio.txt"; ///<File dell'archivio, creato nella cartella da cui si avvia il programma (ED4.1).
     private static final String PERCORSO_VISTE = "/it/unisa/diem/ids/view/"; ///<Cartella delle viste dentro src/main/resources.
     private static final String TITOLO = "Prenotazione aule"; ///<Titolo della finestra principale.
+    private static final int LARGHEZZA = 1100; ///< Larghezza iniziale della finestra, in pixel.
+    private static final int ALTEZZA = 650; ///< Altezza iniziale della finestra, in pixel.
 
     /**
      * @brief Crea e mostra la finestra principale.
@@ -44,7 +55,56 @@ public class Main extends Application {
      */
     @Override
     public void start(Stage stage) throws Exception {
-        //da implementare
+        // 1. Model e persistenza
+        Archivio archivio = new Archivio(Clock.systemDefaultZone());
+        GestoreFile gestoreFile = new GestoreFile(FILE_ARCHIVIO);
+        try {
+            gestoreFile.carica(archivio);
+        } catch (IOException e) {
+            Dialoghi.errore("L'archivio non è leggibile e non verrà modificato.\n" + e.getMessage());
+            Platform.exit();
+            return;
+        }
+
+        // 2. Viste e controller
+        FXMLLoader loaderAule = caricaVista("VistaAule.fxml");
+        ControllerAule controllerAule = loaderAule.getController();
+        controllerAule.setModel(archivio, gestoreFile);
+
+        FXMLLoader loaderDocenti = caricaVista("VistaDocenti.fxml");
+        ControllerDocenti controllerDocenti = loaderDocenti.getController();
+        controllerDocenti.setModel(archivio, gestoreFile);
+
+        FXMLLoader loaderPrenotazioni = caricaVista("VistaPrenotazioni.fxml");
+        ControllerPrenotazioni controllerPrenotazioni = loaderPrenotazioni.getController();
+        controllerPrenotazioni.setModel(archivio, gestoreFile);
+
+        // 3. Schede
+        Parent vistaAule = loaderAule.getRoot();
+        Parent vistaDocenti = loaderDocenti.getRoot();
+        Parent vistaPrenotazioni = loaderPrenotazioni.getRoot();
+
+        Tab tabAule = new Tab("Aule", vistaAule);
+        Tab tabDocenti = new Tab("Docenti", vistaDocenti);
+        Tab tabPrenotazioni = new Tab("Prenotazioni", vistaPrenotazioni);
+        
+        TabPane schede = new TabPane(tabAule, tabDocenti, tabPrenotazioni);
+        schede.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
+
+        schede.getSelectionModel().selectedItemProperty().addListener((obs, vecchia, nuova) -> {
+            if (nuova == tabAule) {
+                controllerAule.aggiorna();
+            } else if (nuova == tabDocenti) {
+                controllerDocenti.aggiorna();
+            } else if (nuova == tabPrenotazioni) {
+                controllerPrenotazioni.aggiorna();
+            }
+        });
+
+        // 4. Finestra
+        stage.setScene(new Scene(schede, LARGHEZZA, ALTEZZA));
+        stage.setTitle(TITOLO);
+        stage.show();
     }
 
     /**
