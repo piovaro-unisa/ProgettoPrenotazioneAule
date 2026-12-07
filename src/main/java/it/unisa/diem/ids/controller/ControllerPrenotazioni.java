@@ -71,6 +71,21 @@ public class ControllerPrenotazioni {
     public void aggiorna() {
         // Da implementare
     }
+    
+    /**
+    * @brief Riporta il form della prenotazione allo stato iniziale, senza
+    *        modificare l'archivio.
+    *
+    * Svuota dpData, cmbInizio, cmbFine, lstAuleLibere, cmbDocente, cmbTipo,
+    * cmbDenominazione e dpTermine, toglie la spunta da chkRicorrente, riporta
+    * spnCapienza al valore minimo, disabilita boxModulo e annulla un'eventuale
+    * cancellazione in attesa. Non scrive nulla in lblStato.
+    *
+    * @post `modalita == ModalitaSelezione.NESSUNA` e boxModulo disabilitato.
+    */
+    private void svuotaForm() {
+        //da implementare
+    }
 
     /**
      * @brief Mostra solo le prenotazioni dell'aula o del docente scelti,
@@ -93,8 +108,8 @@ public class ControllerPrenotazioni {
     /**
      * @brief Prepara il form per una nuova prenotazione (UC12 passo 1, IU1.2).
      *
-     * Annulla una cancellazione in attesa (modalita = NESSUNA), svuota il
-     * form, abilita boxModulo e imposta dpData alla data di oggi.
+     * chiama svuotaForm(), poi abilita boxModulo e imposta dpData alla data 
+     * di oggi (UC12 passo 1)
      */
     @FXML
     private void onNuovo() {
@@ -119,11 +134,10 @@ public class ControllerPrenotazioni {
      *
      * Se chkRicorrente è selezionato chiama inserisciRicorrente con la data di
      * dpTermine, altrimenti inserisciSingola. Se va a buon fine salva,
-     * aggiorna, disabilita boxModulo e mostra un riepilogo in lblStato
-     * (UC12-7). Una ConflittoException va a
-     * Dialoghi.mostraConflitti(e.getConflitti()) (UC12-6a); una
-     * IllegalArgumentException va a Dialoghi.errore (UC12-5a, UC12-5b,
-     * UC13-4a, UC13-4b).
+     * aggiorna, chiama svuotaForm() e mostra un riepilogo in lblStato (UC12-7) 
+     * Una ConflittoException va a Dialoghi.mostraConflitti(e.getConflitti())
+     * (UC12-6a); una IllegalArgumentException va a Dialoghi.errore 
+     * (UC12-5a, UC12-5b, UC13-4a, UC13-4b).
      */
     @FXML
     private void onPrenota() {
@@ -131,9 +145,8 @@ public class ControllerPrenotazioni {
     }
 
     /**
-     * @brief Svuota il form, disabilita boxModulo, annulla una cancellazione
-     *        in attesa (modalita = NESSUNA) e non modifica l'archivio
-     *        (UC12-4b).
+     * @brief chiama svuotaForm() e scrive in lblStato "Operazione annullata." 
+     * (UC12-4b)
      */
     @FXML
     private void onAnnulla() {
@@ -144,8 +157,8 @@ public class ControllerPrenotazioni {
      * @brief Avvia la cancellazione: l'impiegato ha premuto Cancella e ora
      *        deve scegliere la prenotazione nella tabella (UC16, passo 1).
      *
-     * Se la tabella è vuota lo segnala con Dialoghi.informa. Altrimenti imposta
-     * modalita = CANCELLAZIONE, toglie la selezione dalla tabella e scrive in
+     * Se la tabella è vuota lo segnala con Dialoghi.informa. Altrimenti chiama 
+     * svuotaForm() per annullare un'eventuale operazione in corso e scrive in
      * lblStato "Scegli nella tabella la prenotazione da cancellare".
      */
     @FXML
