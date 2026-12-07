@@ -2,7 +2,7 @@
  * @file ControllerPrenotazioni.java
  * @brief Controller della sezione Prenotazioni (VistaPrenotazioni.fxml).
  * @author RaffaeleTucci
- * @version 1.0
+ * @version 2.0
  */
 package it.unisa.diem.ids.controller;
 

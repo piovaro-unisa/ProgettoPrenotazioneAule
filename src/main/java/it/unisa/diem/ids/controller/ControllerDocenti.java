@@ -7,7 +7,7 @@
 /**
  * @file ControllerDocenti.java
  * @brief Controller della sezione Docenti (VistaDocenti.fxml).
- * @version 1.1.1
+ * @version 2.0
  * @author gretamatarazzo
  */
 package it.unisa.diem.ids.controller;

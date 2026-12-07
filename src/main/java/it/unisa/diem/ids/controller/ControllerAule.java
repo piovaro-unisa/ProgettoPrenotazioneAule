@@ -2,7 +2,7 @@
  * @file ControllerAule.java
  * @brief Controller della sezione Aule (VistaAule.fxml).
  * @author Pietro Iovaro
- * @version 1.2
+ * @version 2.0
  */
 package it.unisa.diem.ids.controller;
 
