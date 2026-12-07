@@ -41,11 +41,11 @@ public class Dialoghi {
      *            il messaggio dell'eccezione.
      */
     public static void errore(String messaggio) {
-    Alert alert=new Alert(Alert.AlertType.ERROR);
-    alert.setTitle("Errore");
-    alert.setHeaderText("Si è verificato un errore");
-    alert.setContentText(messaggio);
-    alert.showAndWait();
+        Alert alert=new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Errore");
+        alert.setHeaderText("Si è verificato un errore");
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 
     /**
@@ -54,11 +54,11 @@ public class Dialoghi {
      * @param[in] messaggio il testo da mostrare.
      */
     public static void informa(String messaggio) {
-    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-    alert.setTitle("Informazione");
-    alert.setHeaderText(null);
-    alert.setContentText(messaggio);
-    alert.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Informazione");
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 
     /**
@@ -72,13 +72,13 @@ public class Dialoghi {
      * @return true se l'utente sceglie OK, false se annulla o chiude.
      */
     public static boolean conferma(String descrizioneOperazione) {
-       Alert alert = new Alert(
-            Alert.AlertType.CONFIRMATION,
-            descrizioneOperazione);
+        Alert alert = new Alert(
+        Alert.AlertType.CONFIRMATION,
+        descrizioneOperazione);
 
-    Optional<ButtonType> risposta = alert.showAndWait();
+        Optional<ButtonType> risposta = alert.showAndWait();
 
-    return risposta.isPresent() && risposta.get() == ButtonType.OK;
+        return risposta.isPresent() && risposta.get() == ButtonType.OK;
     }
 
     /**

@@ -1,7 +1,7 @@
 /**
  * @file Validatore.java
  * @brief Controlli comuni sui campi di testo delle entità del model.
- * @version 1.0
+ * @version 1.0.2
  * @author rosaleporace
  */
 package it.unisa.diem.ids.model;
@@ -20,8 +20,8 @@ public class Validatore {
     
     static final char CARATTERE_RISERVATO = '|'; ///< Carattere riservato come separatore nel file dell'archivio
     
-    /** Classe di sole funzioni statiche: non si istanzia. */
-    private Validatore() {
+    
+    private Validatore() { ///< Classe di sole funzioni statice: non si istanzia.
     }
 
     /**
