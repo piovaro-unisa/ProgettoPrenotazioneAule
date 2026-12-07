@@ -7,7 +7,7 @@
 /**
  * @file ControllerDocenti.java
  * @brief Controller della sezione Docenti (VistaDocenti.fxml).
- * @version 1.1
+ * @version 1.1.1
  * @author gretamatarazzo
  */
 package it.unisa.diem.ids.controller;
@@ -30,11 +30,15 @@ import javafx.scene.control.cell.PropertyValueFactory;
 /**
  * @brief Gestisce i casi d'uso UC6–UC10: riceve gli eventi da
  *        VistaDocenti.fxml, chiama il model, salva e aggiorna la vista.
+ * 
+ * Ha la stessa struttura di ControllerAule, per i docenti. Come in UC7 e
+ * UC8, l'impiegato preme prima Modifica o Cancella e poi sceglie il docente
+ * nella tabella.
  */
 public class ControllerDocenti {
 
-    private static final String CRITERIO_COGNOME = "Cognome"; ///< Voce di cambio criterio.
-    private static final String CRITERIO_EMAIL = "E-mail"; ///< Voce di cambio criterio.
+    private static final String CRITERIO_COGNOME = "Cognome"; ///< Voce di cmbCriterio
+    private static final String CRITERIO_EMAIL = "E-mail"; ///< Voce di cmbCriterio
     
     @FXML private TableView<Docente> tabella;
     @FXML private TableColumn<Docente, String> colEmail;
@@ -285,7 +289,7 @@ public class ControllerDocenti {
     @FXML
     private void onCerca() {
         
-    String testo = txtRicerca.getText().trim();
+        String testo = txtRicerca.getText().trim();
     
         List<Docente> risultato;
         if(testo.isEmpty()){
