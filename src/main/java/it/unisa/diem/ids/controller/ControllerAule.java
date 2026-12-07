@@ -2,7 +2,7 @@
  * @file ControllerAule.java
  * @brief Controller della sezione Aule (VistaAule.fxml).
  * @author Pietro Iovaro
- * @version 2.0
+ * @version 2.0.1
  */
 package it.unisa.diem.ids.controller;
 
@@ -120,7 +120,15 @@ public class ControllerAule {
     *       boxModulo disabilitato.
     */
     private void svuotaForm() {
-        //da implementare 
+        inModifica = null;
+        modalita = ModalitaSelezione.NESSUNA;
+        txtCodice.clear();
+        txtNome.clear();
+        txtEdificio.clear();
+        txtPiano.clear();
+        txtCapienza.clear();
+        txtCodice.setDisable(false);
+        boxModulo.setDisable(true);
     }
     /**
     * @brief Prepara il form per una nuova aula (UC1, passi 1–2): chiama
@@ -128,7 +136,7 @@ public class ControllerAule {
     */
     @FXML
     private void onNuovo() {
-        onAnnulla();
+        svuotaForm();
         boxModulo.setDisable(false);
         txtCodice.requestFocus();
         lblStato.setText("Compila i dati e premi Salva.");
@@ -142,7 +150,7 @@ public class ControllerAule {
     */
     @FXML
     private void onModifica() {
-        onAnnulla();
+        svuotaForm();
         if (tabella.getItems().isEmpty()) {
             Dialoghi.informa("Nessuna voce da modificare.");
             return;
@@ -187,7 +195,7 @@ public class ControllerAule {
                 }
             }
             aggiorna();
-            onAnnulla();
+            svuotaForm();
             lblStato.setText("Dati salvati.");
         }catch (IllegalArgumentException e){
             Dialoghi.errore(e.getMessage());
@@ -202,16 +210,7 @@ public class ControllerAule {
     */
     @FXML
     private void onAnnulla() {
-        inModifica = null;
-        modalita = ModalitaSelezione.NESSUNA;
-        txtCodice.clear();
-        txtNome.clear();
-        txtEdificio.clear();
-        txtPiano.clear();
-        txtCapienza.clear();
-        txtCodice.setDisable(false);
-        boxModulo.setDisable(true);
-        
+        svuotaForm();
         lblStato.setText("Operazione annullata.");
     }
     /**
@@ -223,7 +222,7 @@ public class ControllerAule {
     */
     @FXML
     private void onCancella() {
-        onAnnulla();
+        svuotaForm();
         if(tabella.getItems().isEmpty()) {
             Dialoghi.informa("Nessuna voce da cancellare.");
             return;
