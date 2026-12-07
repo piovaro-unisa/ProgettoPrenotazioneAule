@@ -102,31 +102,53 @@ public class ControllerDocenti {
             lblStato.setText("Non ci sono docenti registrati.");
         }
     }
+    
+    /**
+     * @brief Riporta il form allo stato iniziale, senza modificare l'archivio.
+     *
+     * Svuota txtEmail, txtNome e txtCognome, riabilita txtEmail, disabilita
+     * boxModulo e annulla un'eventuale Modifica o Cancella in attesa. Non scrive
+     * nulla in lblStato: il messaggio lo sceglie chi lo chiama.
+     *
+     * @post `inModifica == null`, `modalita == ModalitaSelezione.NESSUNA` e
+     *       boxModulo disabilitato.
+     */
+    private void svuotaForm() {
+        
+        inModifica = null;
+        modalita = ModalitaSelezione.NESSUNA;
+        txtNome.clear();
+        txtCognome.clear();
+        txtEmail.clear();
+        txtEmail.setDisable(false);
+        boxModulo.setDisable(true);
+        
+    }
 
     /**
-     * @brief Prepara il form per un nuovo docente (UC6, passi 1–2): annulla
-     *        un'operazione in attesa (modalita = NESSUNA), svuota i campi,
-     *        abilita boxModulo e txtEmail, inModifica = null.
-     */
+    * @brief Prepara il form per un nuovo docente (UC6, passi 1–2): chiama
+    *        svuotaForm(), poi abilita boxModulo e porta il cursore su txtEmail.
+    */
     @FXML
     private void onNuovo() {
         
-        onAnnulla();
+        svuotaForm();
         boxModulo.setDisable(false);
         txtEmail.requestFocus();
         lblStato.setText("Compila i dati e premi Salva.");
     }
 
     /**
-     * @brief Avvia la modifica (UC7, passo 1): se ci sono docenti imposta
-     *        modalita = MODIFICA, toglie la selezione dalla tabella e chiede
-     *        in lblStato di scegliere il docente; altrimenti lo segnala con
-     *        Dialoghi.informa.
-     */
+    * @brief Avvia la modifica (UC7, passo 1): chiama svuotaForm() per annullare
+    *        un'eventuale operazione in corso; poi, se ci sono docenti, imposta
+    *        modalita = MODIFICA, toglie la selezione dalla tabella e chiede in
+    *        lblStato di scegliere il docente; altrimenti lo segnala con
+    *        Dialoghi.informa.
+    */
     @FXML
     private void onModifica() {
         
-        onAnnulla();
+        svuotaForm();
         
         if (tabella.getItems().isEmpty()) {
             Dialoghi.informa("Nessuna voce da modificare.");
@@ -140,11 +162,12 @@ public class ControllerDocenti {
     }
 
     /**
-     * @brief Registra il form: crea il docente (UC6) oppure chiama
-     *        inModifica.aggiorna(nome, cognome) (UC7). Poi salva e aggiorna.
-     *        Gli errori del model vanno a Dialoghi.errore (UC6-4a, UC6-4b,
-     *        UC7-4a).
-     */
+    * @brief Registra il form: crea il docente (UC6) oppure chiama
+    *        inModifica.aggiorna(nome, cognome) (UC7). Poi salva, aggiorna la
+    *        tabella e chiama svuotaForm(). Gli errori del model vanno a
+    *        Dialoghi.errore e il form resta compilato (UC6-4a, UC6-4b, UC7-4a).
+    *        Se il salvataggio fallisce, la modifica in memoria viene annullata.
+    */
     @FXML
     private void onSalva() {
         
@@ -174,7 +197,7 @@ public class ControllerDocenti {
             }
             
             aggiorna();
-            onAnnulla();
+            svuotaForm();
             lblStato.setText("Dati salvati.");
             
         }catch (IllegalArgumentException e){
@@ -185,33 +208,27 @@ public class ControllerDocenti {
     }
 
     /**
-     * @brief Svuota il form, disabilita boxModulo e annulla un'operazione in
-     *        attesa (modalita = NESSUNA), senza modificare l'archivio (UC6-3a,
-     *        UC7-3a).
-     */
+    * @brief Annulla l'inserimento o la modifica in corso (UC6-3a, UC7-3a):
+    *        chiama svuotaForm() e scrive in lblStato "Operazione annullata.".
+    *        L'archivio non viene modificato.
+    */
     @FXML
     private void onAnnulla() {
-        inModifica = null;
-        modalita = ModalitaSelezione.NESSUNA;
-        txtNome.clear();
-        txtCognome.clear();
-        txtEmail.clear();
-        txtEmail.setDisable(false);
-        boxModulo.setDisable(true);
-        
+        svuotaForm();
         lblStato.setText("Operazione annullata.");
     }
 
     /**
-     * @brief Avvia la cancellazione (UC8, passo 1): se ci sono docenti imposta
-     *        modalita = CANCELLAZIONE, toglie la selezione dalla tabella e
-     *        chiede in lblStato di scegliere il docente; altrimenti lo segnala
-     *        con Dialoghi.informa.
-     */
+    * @brief Avvia la cancellazione (UC8, passo 1): chiama svuotaForm() per
+    *        annullare un'eventuale operazione in corso; poi, se ci sono docenti,
+    *        imposta modalita = CANCELLAZIONE, toglie la selezione dalla tabella e
+    *        chiede in lblStato di scegliere il docente; altrimenti lo segnala con
+    *        Dialoghi.informa.
+    */
     @FXML
     private void onCancella() {
         
-        onAnnulla();
+        svuotaForm();
         
         if(tabella.getItems().isEmpty()) {
             Dialoghi.informa("Nessuna voce da cancellare.");
