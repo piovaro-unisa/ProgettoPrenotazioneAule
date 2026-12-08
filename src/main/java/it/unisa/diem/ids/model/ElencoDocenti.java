@@ -6,7 +6,7 @@
 /**
  * @file ElencoAule.java
  * @brief Insieme delle aule registrate.
- * @version 1.0
+ * @version 1.1
  * @author gretamatarazzo
  */
 package it.unisa.diem.ids.model;
@@ -36,7 +36,7 @@ public class ElencoDocenti {
      */
     public void aggiungi(Docente docente) {
         if (docenti.containsKey(docente.getEmail())) {
-            throw new IllegalArgumentException("E-mail non valida: esiste già un docente con questa e-mail" + docente.getEmail());
+            throw new IllegalArgumentException("E-mail non valida: esiste già un docente con questa e-mail: " + docente.getEmail());
         }
         docenti.put(docente.getEmail(), docente);
     }
@@ -59,7 +59,7 @@ public class ElencoDocenti {
      * @return il docente, oppure null se non esiste.
      */
     public Docente cercaPerEmail(String email) {
-        return docenti.get(email);
+        return docenti.get(email.trim().toLowerCase(Locale.ROOT)); ///< l'email è salvata in minuscolo per trovarla anche il campo cercato deve essere in minuscolo
     }
 
     /**
@@ -68,8 +68,8 @@ public class ElencoDocenti {
      */
     public List<Docente> getTutti() {
         List<Docente> docenteList = new ArrayList<>(docenti.values());
-        docenteList = Collections.unmodifiableList(docenteList);
-        return docenteList;
+        Collections.sort(docenteList); ///< ora segue l'ordine cognome e poi nome             
+        return Collections.unmodifiableList(docenteList);
     }
 
     /**
@@ -89,6 +89,7 @@ public class ElencoDocenti {
             }
         }  
         
+        Collections.sort(docentiCognome); ///< ora segue l'ordine cognome e poi nome
         return docentiCognome;
     }
 }

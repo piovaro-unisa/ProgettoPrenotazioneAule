@@ -47,7 +47,7 @@ public class Docente implements Comparable<Docente>{
         
         String emailPulita = Validatore.testoObbligatorio(email, "Email");
         if (!emailPulita.matches(FORMATO_EMAIL)) {
-            throw new IllegalArgumentException ("Forato email non valido: " + email);
+            throw new IllegalArgumentException ("E-mail non valida: deve avere il formato testo@dominio.estenzione.");
         }
         
         this.email=emailPulita.toLowerCase(Locale.ROOT);
