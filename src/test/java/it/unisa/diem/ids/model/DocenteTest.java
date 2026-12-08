@@ -128,7 +128,7 @@ public class DocenteTest {
         assertEquals(stessaEmail, docente);
         assertEquals(docente.hashCode(), stessaEmail.hashCode());
         assertNotEquals(docente, emailDiversa);
-        assertNotEquals("mario.rossi@unisa.it", docente.getEmail());
+        assertEquals("mario.rossi@unisa.it", docente.getEmail());
     }
 
     @Test
