@@ -2,7 +2,7 @@
  * @file Aula.java
  * @brief Entità aula del dipartimento.
  * @author Pietro Iovaro
- * @version 1.1
+ * @version 1.2
  */
 package it.unisa.diem.ids.model;
 
@@ -48,7 +48,7 @@ public class Aula {
             throw new IllegalArgumentException("Formato di codice invalido");
         }
         aggiorna(nome, edificio, piano, capienza);
-        this.codice = codice;
+        this.codice = codiceValidato.toUpperCase(Locale.ROOT);
     }
     /** @return il codice identificativo, in maiuscolo. */
     public String getCodice() {
