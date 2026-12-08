@@ -6,7 +6,7 @@
 /**
  * @file ElencoAule.java
  * @brief Insieme delle aule registrate.
- * @version 1.0
+ * @version 1.1
  * @author gretamatarazzo
  */
 package it.unisa.diem.ids.model;
@@ -58,7 +58,7 @@ public class ElencoAule {
      * @return l'aula con quel codice, oppure null se non esiste.
      */
     public Aula cercaPerCodice(String codice) {
-        return aule.get(codice);
+        return aule.get(codice.trim().toUpperCase(Locale.ROOT)); ///< ricerco in maiuscolo così cercare a1 restituisce l'aula salvata in maiuscolo A1
     }
     
     /**
