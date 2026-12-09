@@ -89,6 +89,18 @@ public class Main extends Application {
         Tab tabPrenotazioni = new Tab("Prenotazioni", vistaPrenotazioni);
         
         TabPane schede = new TabPane(tabAule, tabDocenti, tabPrenotazioni);
+        
+        schede.setStyle(
+                "-fx-base: #EBDAC0;" +
+                        "-fx-background: #F5ECDE;" +
+                        "-fx-background-color: #F5ECDE;" +
+                        "-fx-control-inner-background: #FFFAF1;" +
+                        "-fx-control-inner-background-alt: #F8EEDD;" +
+                        "-fx-accent: #24584A;" +
+                        "-fx-focus-color: #C45131;" +
+                        "-fx-faint-focus-color: rgba(196, 81, 49, 0.18);"
+        );
+        
         schede.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
 
         schede.getSelectionModel().selectedItemProperty().addListener((obs, vecchia, nuova) -> {
