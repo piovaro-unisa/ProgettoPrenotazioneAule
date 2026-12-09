@@ -114,6 +114,7 @@ public class ControllerDocenti {
         
         txtRicerca.clear();
         tabella.setItems(FXCollections.observableArrayList(archivio.getDocenti().getTutti()));
+        tabella.refresh();
         if (tabella.getItems().isEmpty()) {
             lblStato.setText("Non ci sono docenti registrati.");
         }
