@@ -2,13 +2,14 @@
  * @file Archivio.java
  * @brief Archivio complessivo di aule, docenti e prenotazioni.
  * @author RaffaeleTucci
- * @version 1.0
+ * @version 1.1
  */
 package it.unisa.diem.ids.model;
 
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -72,8 +73,9 @@ public class Archivio {
      * @return il numero di prenotazioni cancellate.
      */
     public int rimuoviAula(Aula aula) {
-        // Da implementare
-        return 0;
+        int rimosse = prenotazioni.rimuoviPerAula(aula);
+        aule.rimuovi(aula);
+        return rimosse;
     }
 
     /**
@@ -85,8 +87,9 @@ public class Archivio {
      * @return il numero di prenotazioni cancellate.
      */
     public int rimuoviDocente(Docente docente) {
-        // Da implementare
-        return 0;
+        int rimosse = prenotazioni.rimuoviPerDocente(docente);
+        docenti.rimuovi(docente);
+        return rimosse;
     }
 
     /**
@@ -104,7 +107,16 @@ public class Archivio {
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime inizio, LocalTime fine,
                                            int capienzaMinima) {
-        // Da implementare
-        return null;
+        if (!fine.isAfter(inizio)) {
+            throw new IllegalArgumentException(
+                 "Ora di fine non valida: deve essere successiva all'ora di inizio");
+        }
+        List<Aula> disponibili = new ArrayList<>();
+        for (Aula aula : aule.cercaPerCapienzaMinima(capienzaMinima)) {
+            if (prenotazioni.isAulaLibera(aula, data, inizio, fine)) {
+                disponibili.add(aula);
+            }
+        }
+        return disponibili;
     }
 }

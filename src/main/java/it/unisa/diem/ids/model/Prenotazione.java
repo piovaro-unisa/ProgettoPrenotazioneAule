@@ -2,7 +2,7 @@
  * @file Prenotazione.java
  * @brief Singola occorrenza di una prenotazione di un'aula.
  * @author RaffaeleTucci
- * @version 1.0
+ * @version 1.1
  */
 package it.unisa.diem.ids.model;
 
@@ -70,11 +70,13 @@ public class Prenotazione implements Comparable<Prenotazione> {
             throw new IllegalArgumentException(
                     "Identificativo di serie non valido: deve essere maggiore o uguale a " + NESSUNA_SERIE);
         }
-        // Necessario Validatore.testoObbligatorio(denominazione, "Denominazione") per completare la validazione
+        
+        String denominazioneValida = Validatore.testoObbligatorio(denominazione, "Denominazione");
+        
         this.aula = aula;
         this.docente = docente;
         this.tipo = tipo;
-        this.denominazione = denominazione;
+        this.denominazione = denominazioneValida;
         this.data = data;
         this.oraInizio = oraInizio;
         this.oraFine = oraFine;
