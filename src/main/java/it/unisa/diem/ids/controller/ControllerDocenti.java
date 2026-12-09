@@ -22,10 +22,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseButton;
 
 /**
  * @brief Gestisce i casi d'uso UC6–UC10: riceve gli eventi da
@@ -72,8 +74,22 @@ public class ControllerDocenti {
         cmbCriterio.getSelectionModel().selectFirst();
         
         tabella.getSelectionModel().selectedItemProperty().addListener((obs, prima, scelta) -> {
-            if (scelta != null)
+            if (scelta != null && modalita == ModalitaSelezione.MODIFICA)
                 onRigaScelta(scelta);
+        });
+        
+        tabella.setRowFactory(vista -> {
+            TableRow<Docente> riga = new TableRow<>();
+
+            riga.setOnMouseClicked(evento -> {
+                if (evento.getButton() == MouseButton.PRIMARY
+                        && modalita == ModalitaSelezione.CANCELLAZIONE
+                        && !riga.isEmpty()) {
+                    onRigaScelta(riga.getItem());
+                }
+            });
+
+            return riga;
         });
     }
 
