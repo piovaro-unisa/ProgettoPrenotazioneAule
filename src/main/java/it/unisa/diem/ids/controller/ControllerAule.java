@@ -2,7 +2,7 @@
  * @file ControllerAule.java
  * @brief Controller della sezione Aule (VistaAule.fxml).
  * @author Pietro Iovaro
- * @version 2.0.1
+ * @version 2.1
  */
 package it.unisa.diem.ids.controller;
 
@@ -13,6 +13,7 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
@@ -66,7 +67,9 @@ public class ControllerAule {
      * Collega le colonne ai getter di Aula (PropertyValueFactory("codice"),
      * ...) e riempie cmbCriterio. Aggiunge un listener a
      * tabella.getSelectionModel().selectedItemProperty() che, quando
-     * l'impiegato sceglie una riga (valore non null), chiama onRigaScelta.
+     * l'impiegato sceglie una riga (valore non null e in modalità MODIFICA), chiama onRigaScelta.
+     * Il metodo tabella.setRowFactory() è necessario perchè se non c'era avevamo un problema che il programma
+     * aggiornava la riga mentre si stava ancora selezionando.
      */
     @FXML
     private void initialize() {
@@ -78,8 +81,21 @@ public class ControllerAule {
         cmbCriterio.getItems().setAll(CRITERIO_NOME, CRITERIO_CODICE, CRITERIO_CAPIENZA);
         cmbCriterio.getSelectionModel().selectFirst();
         tabella.getSelectionModel().selectedItemProperty().addListener((obs, prima, scelta) -> {
-            if (scelta != null)
+            if (scelta != null && modalita == ModalitaSelezione.MODIFICA)
                 onRigaScelta(scelta);
+        });
+        tabella.setRowFactory(vista -> {
+            TableRow<Aula> riga = new TableRow<>();
+
+            riga.setOnMouseClicked(evento -> {
+                if (evento.getButton() == MouseButton.PRIMARY
+                        && modalita == ModalitaSelezione.CANCELLAZIONE
+                        && !riga.isEmpty()) {
+                    onRigaScelta(riga.getItem());
+                }
+            });
+
+            return riga;
         });
     }
     /**
@@ -99,12 +115,14 @@ public class ControllerAule {
      * @brief Ricarica la tabella con tutte le aule (UC4).
      *
      * Usa FXCollections.observableArrayList(archivio.getAule().getTutte()).
+     * Con tabella.refresh() aggiorna la view della tabella.
      * Se non ci sono aule lo scrive in lblStato (UC4-2a). Main lo chiama anche
      * quando l'utente seleziona la scheda Aule.
      */
     public void aggiorna() {
         txtRicerca.clear();
         tabella.setItems(FXCollections.observableArrayList(archivio.getAule().getTutte()));
+        tabella.refresh();
         if (tabella.getItems().isEmpty()) {
             lblStato.setText("Non ci sono aule registrate.");
         }
