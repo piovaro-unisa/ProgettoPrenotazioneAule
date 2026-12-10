@@ -2,7 +2,7 @@
  * @file GestoreFile.java
  * @brief Salvataggio e caricamento dell'archivio su file di testo.
  * @author Pietro Iovaro
- * @version 2.0
+ * @version 2.1
  *
  */
 package it.unisa.diem.ids.persistenza;
@@ -175,7 +175,12 @@ public class GestoreFile {
                     verificaCampi(campi, 9);
                     Aula aula = destinazione.getAule().cercaPerCodice(campi[1]);
                     Docente docente = destinazione.getDocenti().cercaPerEmail(campi[2]);
-
+                    if (aula == null) {
+                        throw new IllegalArgumentException("Aula inesistente: " + campi[1]);
+                    }
+                    if (docente == null) {
+                        throw new IllegalArgumentException("Docente inesistente: " + campi[2]);
+                    }
                     destinazione.getPrenotazioni().aggiungiDaArchivio(new Prenotazione(
                             aula, docente, TipoAttivita.valueOf(campi[3]), campi[4],
                             LocalDate.parse(campi[5]), LocalTime.parse(campi[6]),
