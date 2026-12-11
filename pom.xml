@@ -6,7 +6,7 @@
 
     <groupId>it.unisa.diem</groupId>
     <artifactId>ids</artifactId>
-    <version>1.0</version>
+    <version>1.1</version>
     <packaging>jar</packaging>
 
     <name>PrenotazioneAule</name>

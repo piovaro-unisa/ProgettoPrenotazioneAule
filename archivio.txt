@@ -1,0 +1,128 @@
+AULA|FINV07EP01001|Aula H|E2|1|200
+AULA|FINV07EP01014|Aula I|E2|1|200
+AULA|FINV07EP01021|Aula L|E2|1|121
+AULA|FINV07EP01022|Aula M|E2|1|121
+AULA|FINV07EPTE005|Aula A|E2|0|144
+AULA|FINV07EPTE007|Aula C|E2|0|144
+AULA|FINV07EPTE013|Aula B|E2|0|144
+AULA|FINV09CP01003|Aula Infografica|E1|1|100
+AULA|FINV09CP01018|Aula 102 - CAD|E1|1|39
+AULA|FINV09CP01019|Aula N|E1|1|100
+AULA|FINV09CPTE004|Aula G|E1|0|80
+AULA|FINV09CPTE005|Aula F|E1|0|90
+AULA|FINV09CPTE006|Aula O|E1|0|75
+AULA|FINV09CPTE014|Aula E|E1|0|100
+AULA|FINV09CPTE015|Aula D|E1|0|99
+AULA|FINV09CS01009|Aula delle Lauree - V. Cardone|E1|-1|429
+AULA|FINV09CS01051|Laboratorio Modelli|E1|-1|60
+AULA|FSTEC05P01037|Laboratorio 152 - Software Matematico|E|1|50
+AULA|FSTEC05P01076|Aula 136|E|1|40
+AULA|FSTEC05P01082|Aula 137|E|1|32
+AULA|FSTEC05P01085|Aula 133|E|1|40
+AULA|FSTEC05PTE007|Aula 24|E|0|56
+AULA|FSTEC05PTE011|Aula 23|E|0|56
+AULA|FSTEC05PTE019|Aula 22|E|0|56
+AULA|FSTEC05PTE020|Aula 21|E|0|56
+AULA|FSTEC05PTE022|Laboratorio T25 - Informatica di base|E|0|40
+AULA|FSTEC05S01015|Laboratorio I8|E|-1|30
+AULA|FSTEC06P01007|Aula 126|E|1|96
+AULA|FSTEC06P01009|Aula 129|E|1|99
+AULA|FSTEC06P01038|Laboratorio 118 - Grafica computerizzata|E|1|30
+DOCENTE|galbano@unisa.it|Giovannina|Albano
+DOCENTE|aapicella@unisa.it|Andrea|Apicella
+DOCENTE|auletta@unisa.it|Vincenzo|Auletta
+DOCENTE|ncapuano@unisa.it|Nicola|Capuano
+DOCENTE|vcarletti@unisa.it|Vincenzo|Carletti
+DOCENTE|fcauteruccio@unisa.it|Francesco|Cauteruccio
+DOCENTE|gidaniello@unisa.it|Giuseppe|D'Aniello
+DOCENTE|pfoggia@unisa.it|Pasquale|Foggia
+DOCENTE|lfotia@unisa.it|Lidia|Fotia
+DOCENTE|mgaeta@unisa.it|Matteo|Gaeta
+DOCENTE|agreco@unisa.it|Antonio|Greco
+DOCENTE|amarcelli@unisa.it|Angelo|Marcelli
+DOCENTE|enapoli@unisa.it|Ettore|Napoli
+DOCENTE|gpercannella@unisa.it|Gennaro|Percannella
+DOCENTE|gpetrone@unisa.it|Giovanni|Petrone
+DOCENTE|pritrova@unisa.it|Pierluigi|Ritrovato
+DOCENTE|lrundo@unisa.it|Leonardo|Rundo
+DOCENTE|asaggese@unisa.it|Alessia|Saggese
+DOCENTE|ssenatore@unisa.it|Sabrina|Senatore
+DOCENTE|gspagnuolo@unisa.it|Giovanni|Spagnuolo
+DOCENTE|ftortorella@unisa.it|Francesco|Tortorella
+DOCENTE|mvento@unisa.it|Mario|Vento
+DOCENTE|wzamboni@unisa.it|Walter|Zamboni
+DOCENTE|vzampoli@unisa.it|Vittorio|Zampoli
+PRENOTAZIONE|FINV07EP01001|lfotia@unisa.it|LEZIONE|IoT|2026-12-11|08:00|11:00|1
+PRENOTAZIONE|FINV07EP01022|ncapuano@unisa.it|SEMINARIO|Crittografia Post-Quantum|2026-12-11|08:00|10:00|3
+PRENOTAZIONE|FINV07EPTE013|pritrova@unisa.it|LEZIONE|Ingegneria del Software|2026-12-11|10:30|12:30|5
+PRENOTAZIONE|FINV07EP01014|enapoli@unisa.it|LEZIONE|Circuiti e Sistemi DIgitali|2026-12-11|14:30|16:30|6
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2026-12-14|08:30|10:30|4
+PRENOTAZIONE|FINV07EP01001|lfotia@unisa.it|LEZIONE|IoT|2026-12-18|08:00|11:00|1
+PRENOTAZIONE|FINV07EPTE013|pritrova@unisa.it|LEZIONE|Ingegneria del Software|2026-12-18|10:30|12:30|5
+PRENOTAZIONE|FINV07EP01014|enapoli@unisa.it|LEZIONE|Circuiti e Sistemi DIgitali|2026-12-18|14:30|16:30|6
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2026-12-21|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|pritrova@unisa.it|LEZIONE|Ingegneria del Software|2026-12-25|10:30|12:30|5
+PRENOTAZIONE|FINV07EP01014|enapoli@unisa.it|LEZIONE|Circuiti e Sistemi DIgitali|2026-12-25|14:30|16:30|6
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2026-12-28|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|pritrova@unisa.it|LEZIONE|Ingegneria del Software|2027-01-01|10:30|12:30|5
+PRENOTAZIONE|FINV07EP01014|enapoli@unisa.it|LEZIONE|Circuiti e Sistemi DIgitali|2027-01-01|14:30|16:30|6
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-01-04|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|pritrova@unisa.it|LEZIONE|Ingegneria del Software|2027-01-08|10:30|12:30|5
+PRENOTAZIONE|FINV07EP01014|enapoli@unisa.it|LEZIONE|Circuiti e Sistemi DIgitali|2027-01-08|14:30|16:30|6
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-01-11|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|pritrova@unisa.it|LEZIONE|Ingegneria del Software|2027-01-15|10:30|12:30|5
+PRENOTAZIONE|FINV07EP01014|enapoli@unisa.it|LEZIONE|Circuiti e Sistemi DIgitali|2027-01-15|14:30|16:30|6
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-01-18|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|pritrova@unisa.it|LEZIONE|Ingegneria del Software|2027-01-22|10:30|12:30|5
+PRENOTAZIONE|FINV07EP01014|enapoli@unisa.it|LEZIONE|Circuiti e Sistemi DIgitali|2027-01-22|14:30|16:30|6
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-01-25|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|pritrova@unisa.it|LEZIONE|Ingegneria del Software|2027-01-29|10:30|12:30|5
+PRENOTAZIONE|FINV07EP01014|enapoli@unisa.it|LEZIONE|Circuiti e Sistemi DIgitali|2027-01-29|14:30|16:30|6
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-02-01|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-02-08|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-02-15|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-02-22|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-03-01|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-03-08|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-03-15|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-03-22|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-03-29|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-04-05|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-04-12|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-04-19|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-04-26|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-05-03|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-05-10|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-05-17|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-05-24|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-05-31|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-06-07|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-06-14|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-06-21|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-06-28|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-07-05|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-07-12|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-07-19|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-07-26|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-08-02|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-08-09|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-08-16|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-08-23|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-08-30|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-09-06|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-09-13|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-09-20|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-09-27|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-10-04|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-10-11|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-10-18|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-10-25|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-11-01|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-11-08|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-11-15|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-11-22|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-11-29|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-12-06|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-12-13|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-12-20|08:30|10:30|4
+PRENOTAZIONE|FINV07EPTE013|lrundo@unisa.it|LEZIONE|Programmazione ad Oggetti|2027-12-27|08:30|10:30|4
