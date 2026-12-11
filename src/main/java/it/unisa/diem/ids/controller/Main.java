@@ -34,7 +34,7 @@ public class Main extends Application {
     private static final String PERCORSO_VISTE = "/it/unisa/diem/ids/view/"; ///<Cartella delle viste dentro src/main/resources.
     private static final String TITOLO = "Prenotazione aule"; ///<Titolo della finestra principale.
     private static final int LARGHEZZA = 1100; ///< Larghezza iniziale della finestra, in pixel.
-    private static final int ALTEZZA = 650; ///< Altezza iniziale della finestra, in pixel.
+    private static final int ALTEZZA = 800; ///< Altezza iniziale della finestra, in pixel.
 
     /**
      * @brief Crea e mostra la finestra principale.
