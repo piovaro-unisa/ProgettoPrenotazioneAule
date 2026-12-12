@@ -2,7 +2,7 @@
  * @file ElencoPrenotazioni.java
  * @brief Insieme delle prenotazioni e regole su conflitti e ricorrenze.
  * @author rosaleporace
- * @version 1.0.3
+ * @version 1.3
  */
 package it.unisa.diem.ids.model;
 
@@ -285,6 +285,28 @@ public class ElencoPrenotazioni {
         if (prenotazione.getIdSerie() == Integer.MAX_VALUE) {
             throw new IllegalArgumentException("Identificativo di serie non valido: non permette di generare un identificativo successivo");
         }
+        
+        if (prenotazione.isRicorrente()) {
+            // Basta confrontare una delle occorrenze già verificate.
+            // Sono ammesse settimane mancanti dopo una cancellazione singola.
+            for (Prenotazione p : prenotazioni) {
+                if (p.getIdSerie() != prenotazione.getIdSerie()) {
+                    continue;
+                }
+                if (!p.getAula().equals(prenotazione.getAula())
+                        || !p.getDocente().equals(prenotazione.getDocente())
+                        || p.getTipo() != prenotazione.getTipo()
+                        || !p.getDenominazione().equals(prenotazione.getDenominazione())
+                        || p.getData().getDayOfWeek() != prenotazione.getData().getDayOfWeek()
+                        || !p.getOraInizio().equals(prenotazione.getOraInizio())
+                        || !p.getOraFine().equals(prenotazione.getOraFine())) {
+                    throw new IllegalArgumentException("Serie incoerente: " + p.getIdSerie());
+                }
+                break;
+            }
+        }
+        
+        
         prenotazioni.add(prenotazione);
         if (prenotazione.getIdSerie() >= prossimoIdSerie) {
             prossimoIdSerie = prenotazione.getIdSerie() + 1;

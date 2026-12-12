@@ -1,7 +1,7 @@
 /**
  * @file Validatore.java
  * @brief Controlli comuni sui campi di testo delle entità del model.
- * @version 1.0.2
+ * @version 1.3
  * @author rosaleporace
  */
 package it.unisa.diem.ids.model;
@@ -28,7 +28,7 @@ public class Validatore {
      * @brief Verifica che un campo di testo obbligatorio sia valido.
      *
      * Il valore è valido se non è null, non è vuoto dopo trim() e non contiene
-     * il carattere riservato '|'.
+     * il carattere riservato '|' né ritorni a capo.
      *
      * @param[in] valore il testo da controllare.
      * @param[in] nomeCampo il nome del campo, usato nel messaggio di errore
@@ -43,11 +43,14 @@ public class Validatore {
             throw new IllegalArgumentException(nomeCampo + " non valido: il campo è obbligatorio");
         }
 
+        if (valore.indexOf('\n') >= 0 || valore.indexOf('\r') >= 0) {
+            throw new IllegalArgumentException(nomeCampo + " non valido: non sono ammessi ritorni a capo");
+        }
         
         if (valore.trim().indexOf(CARATTERE_RISERVATO) != -1) {
             throw new IllegalArgumentException(nomeCampo + " non valido: contiene il carattere riservato '|'");
         }
-
+        
         return valore.trim();
     }
 }
