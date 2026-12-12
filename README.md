@@ -40,8 +40,8 @@ Ogni salvataggio riscrive direttamente il file in UTF-8. Un'interruzione durante
 
 ## Test e documentazione
 
-- [Proposta di specifica dei requisiti 1.1](Requirements%20Engineering/Requirements_Engineering_v1.1.pdf) 
-- [Documento di progettazione 2.3](Documentazione%20di%20design/Documento_di_Progettazione_Prenotazione_aule_v2.3.pdf).
+- [Proposta di specifica dei requisiti 1.2](Requirements%20Engineering/Requirements_Engineering_v1.2.pdf).
+- [Documento di progettazione 2.4](Documentazione%20di%20design/Documento_di_Progettazione_Prenotazione_aule_v2.4.pdf).
 
 Per generare la documentazione delle interfacce pubbliche eseguire `doxygen Doxyfile` dalla radice del progetto e aprire `html/index.html`.
 
