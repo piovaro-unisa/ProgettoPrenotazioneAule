@@ -2,7 +2,7 @@
  * @file ControllerAule.java
  * @brief Controller della sezione Aule (VistaAule.fxml).
  * @author Pietro Iovaro
- * @version 2.1
+ * @version 3.0
  */
 package it.unisa.diem.ids.controller;
 
@@ -19,6 +19,7 @@ import javafx.scene.layout.VBox;
 import java.io.IOException;
 import java.util.*;
 
+/** @brief Gestisce inserimento, modifica, cancellazione e ricerca delle aule (UC1-UC5). */
 public class ControllerAule {
     private static final String CRITERIO_NOME = "Nome"; ///< Voce del cambio criterio del nome
     private static final String CRITERIO_CODICE = "Codice"; ///< Voce del cambio criterio del codice
@@ -128,15 +129,15 @@ public class ControllerAule {
         }
     }
     /**
-    * @brief Riporta il form allo stato iniziale, senza modificare l'archivio.
-    *
-    * Svuota txtCodice, txtNome, txtEdificio, txtPiano e txtCapienza, riabilita
-    * txtCodice, disabilita boxModulo e annulla un'eventuale Modifica o Cancella
-    * in attesa. Non scrive nulla in lblStato.
-    *
-    * @post `inModifica == null`, `modalita == ModalitaSelezione.NESSUNA` e
-    *       boxModulo disabilitato.
-    */
+     * @brief Riporta il form allo stato iniziale, senza modificare l'archivio.
+     *
+     * Svuota txtCodice, txtNome, txtEdificio, txtPiano e txtCapienza, riabilita
+     * txtCodice, disabilita boxModulo e annulla un'eventuale Modifica o Cancella
+     * in attesa. Non scrive nulla in lblStato.
+     *
+     * @post `inModifica == null`, `modalita == ModalitaSelezione.NESSUNA` e
+     *       boxModulo disabilitato.
+     */
     private void svuotaForm() {
         inModifica = null;
         modalita = ModalitaSelezione.NESSUNA;
@@ -149,9 +150,9 @@ public class ControllerAule {
         boxModulo.setDisable(true);
     }
     /**
-    * @brief Prepara il form per una nuova aula (UC1, passi 1–2): chiama
-    *        svuotaForm(), poi abilita boxModulo e porta il cursore su txtCodice.
-    */
+     * @brief Prepara il form per una nuova aula (UC1, passi 1–2): chiama
+     *        svuotaForm(), poi abilita boxModulo e porta il cursore su txtCodice.
+     */
     @FXML
     private void onNuovo() {
         svuotaForm();
@@ -160,12 +161,12 @@ public class ControllerAule {
         lblStato.setText("Compila i dati e premi Salva.");
     }
     /**
-    * @brief Avvia la modifica (UC2, passo 1): chiama svuotaForm() per annullare
-    *        un'eventuale operazione in corso; poi, se ci sono aule, imposta
-    *        modalita = MODIFICA, toglie la selezione dalla tabella e chiede in
-    *        lblStato di scegliere l'aula; altrimenti lo segnala con
-    *        Dialoghi.informa.
-    */
+     * @brief Avvia la modifica (UC2, passo 1): chiama svuotaForm() per annullare
+     *        un'eventuale operazione in corso; poi, se ci sono aule, imposta
+     *        modalita = MODIFICA, toglie la selezione dalla tabella e chiede in
+     *        lblStato di scegliere l'aula; altrimenti lo segnala con
+     *        Dialoghi.informa.
+     */
     @FXML
     private void onModifica() {
         svuotaForm();
@@ -179,12 +180,12 @@ public class ControllerAule {
         lblStato.setText("Scegli nella tabella l'aula da modificare.");
     }
     /**
-    * @brief Registra il form: crea l'aula (UC1) oppure chiama
-    *        inModifica.aggiorna(nome, edificio, piano, capienza) (UC2). Poi salva, aggiorna la
-    *        tabella e chiama svuotaForm(). Gli errori del model vanno a
-    *        Dialoghi.errore e il form resta compilato (UC1-4a, UC1-4b, UC2-4a).
-    *        Se il salvataggio fallisce, la modifica in memoria viene annullata.
-    */
+     * @brief Registra il form: crea l'aula (UC1) oppure chiama
+     *        inModifica.aggiorna(nome, edificio, piano, capienza) (UC2). Poi salva, aggiorna la
+     *        tabella e chiama svuotaForm(). Gli errori del model vanno a
+     *        Dialoghi.errore e il form resta compilato (UC1-4a, UC1-4b, UC2-4a).
+     *        Se il salvataggio fallisce, la modifica in memoria viene annullata.
+     */
     @FXML
     private void onSalva() {
         if(boxModulo.isDisable()) {
@@ -203,12 +204,14 @@ public class ControllerAule {
                     throw e;
                 }
             } else {
-                Aula prec = new Aula(inModifica.getCodice(), inModifica.getNome(), inModifica.getEdificio(), piano, capienza);
+                Aula prec = new Aula(inModifica.getCodice(), inModifica.getNome(),
+                        inModifica.getEdificio(), inModifica.getPiano(), inModifica.getCapienza());
                 inModifica.aggiorna(txtNome.getText(), txtEdificio.getText(), piano, capienza);
                 try{
                     salva();
                 }catch (IOException e){
-                    inModifica.aggiorna(prec.getNome(), prec.getEdificio(), piano, capienza);
+                    inModifica.aggiorna(prec.getNome(), prec.getEdificio(),
+                            prec.getPiano(), prec.getCapienza());
                     throw e;
                 }
             }
@@ -222,22 +225,22 @@ public class ControllerAule {
         }
     }
     /**
-    * @brief Annulla l'inserimento o la modifica in corso (UC1-3a, UC23a):
-    *        chiama svuotaForm() e scrive in lblStato "Operazione annullata.".
-    *        L'archivio non viene modificato.
-    */
+     * @brief Annulla l'inserimento o la modifica in corso (UC1-3a, UC23a):
+     *        chiama svuotaForm() e scrive in lblStato "Operazione annullata.".
+     *        L'archivio non viene modificato.
+     */
     @FXML
     private void onAnnulla() {
         svuotaForm();
         lblStato.setText("Operazione annullata.");
     }
     /**
-    * @brief Avvia la cancellazione (UC3, passo 1): chiama svuotaForm() per
-    *        annullare un'eventuale operazione in corso; poi, se ci sono aule,
-    *        imposta modalita = CANCELLAZIONE, toglie la selezione dalla tabella e
-    *        chiede in lblStato di scegliere l'aula; altrimenti lo segnala con
-    *        Dialoghi.informa.
-    */
+     * @brief Avvia la cancellazione (UC3, passo 1): chiama svuotaForm() per
+     *        annullare un'eventuale operazione in corso; poi, se ci sono aule,
+     *        imposta modalita = CANCELLAZIONE, toglie la selezione dalla tabella e
+     *        chiede in lblStato di scegliere l'aula; altrimenti lo segnala con
+     *        Dialoghi.informa.
+     */
     @FXML
     private void onCancella() {
         svuotaForm();
@@ -329,7 +332,11 @@ public class ControllerAule {
                         break;
 
                     case CRITERIO_CAPIENZA:
-                        int capienza = convertiIntero(txtCapienza.getText(), "Capienza");
+                        int capienza = convertiIntero(testo, "Capienza minima");
+                        if (capienza <= 0) {
+                            throw new IllegalArgumentException(
+                                    "Capienza minima: inserire un intero maggiore di zero.");
+                        }
                         ris = archivio.getAule().cercaPerCapienzaMinima(capienza);
                         break;
 
@@ -338,7 +345,7 @@ public class ControllerAule {
                 }
             }
             tabella.getItems().setAll(ris);
-            lblStato.setText("Risulati: " + ris.size());
+            lblStato.setText("Risultati: " + ris.size());
 
             if(ris.isEmpty()) {
                 Dialoghi.informa("Nessuna aula corrisponde alla ricerca");
