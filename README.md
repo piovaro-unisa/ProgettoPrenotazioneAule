@@ -1,66 +1,49 @@
 # Prenotazione Aule
 
-Progetto del corso di Ingegneria del Software, Università degli Studi di Salerno, A.A. 2026/2027.
+Progetto di Ingegneria del Software, Università degli Studi di Salerno, A.A. 2026/2027.
 
-Applicazione desktop JavaFX per gestire le aule, i docenti e le prenotazioni delle attività didattiche.
+L'applicazione JavaFX gestisce aule e docenti, cerca le aule disponibili e registra prenotazioni singole o settimanali. Verifica le sovrapposizioni sia per aula sia per docente. Permette di filtrare l'elenco delle prenotazioni e cancellare una singola occorrenza oppure le occorrenze future a partire da quella selezionata.
 
-## Funzionalità
+## Avvio rapido
 
-- **Aule** — inserimento, modifica, cancellazione e ricerca per nome, codice o capienza minima.
-- **Docenti** — inserimento, modifica, cancellazione e ricerca per cognome o e-mail.
-- **Prenotazioni** — la schermata è presente e il controller è in lavorazione. Il modello gestisce le prenotazioni singole e settimanali e verifica le sovrapposizioni per aula e docente.
+Estrarre lo ZIP in una cartella separata per conservare eventuali archivi di lavoro. Aprire PowerShell nella cartella `PrenotazioneAule` che contiene `pom.xml` e `archivio.txt`. Con `JAVA_HOME` impostato su Oracle JDK 8 con JavaFX 8, eseguire il JAR incluso.
 
-## Requisiti
-
-- Oracle JDK 8u441 con JavaFX 8
-- Apache Maven
-
-## Avvio
-
-Aprire un terminale nella cartella che contiene `pom.xml`. Controllare che Maven usi Java 8 con `mvn -version`, quindi eseguire:
-
-```bash
-mvn compile exec:java
+```powershell (Windows)
+& "$env:JAVA_HOME\bin\java.exe" -jar .\target\ids-1.1.jar
 ```
 
-In NetBeans, aprire la cartella come progetto Maven. La classe di avvio è `it.unisa.diem.ids.controller.Main`.
+Per ricompilare da sorgente ed eseguire tutti i test, verificare che Maven usi Java 8. La versione verificata è Oracle JDK 8u441 con Maven 3.9.16.
 
-Per generare ed eseguire il JAR, usare:
-
-```bash
-mvn package
-java -jar target/ids-1.0.jar
+```powershell (Windows)
+mvn -version
+mvn clean verify
 ```
+
+È anche possibile avviare con `mvn compile exec:java` o aprire il progetto Maven in NetBeans. La classe principale è `it.unisa.diem.ids.controller.Main`.
 
 ## Archivio locale
 
-L'applicazione usa il file `archivio.txt` nella cartella da cui viene avviata. Al primo avvio, se il file è assente, l'archivio parte vuoto. Il file viene creato al primo salvataggio e contiene i dati in formato testo UTF-8.
+La cartella di avvio deve essere scrivibile. Il file `archivio.txt` incluso contiene 30 aule, 24 docenti e 74 prenotazioni. Per iniziare da zero, avviare l'applicazione da una cartella senza archivio. Il primo salvataggio crea il file.
 
-## Struttura del progetto
+Il programma consente più avvii. Usare una sola finestra per volta sullo stesso archivio. Ogni sessione carica una copia dei dati e chi salva per ultimo può sovrascrivere il lavoro delle altre. Il requisito NF4 della SRS originale rimane da discutere.
 
-Il progetto segue il pattern MVC. Il codice Java si trova in `src/main/java` e le viste FXML in `src/main/resources`.
+Ogni salvataggio riscrive direttamente il file in UTF-8. Un'interruzione durante la scrittura può lasciare il file incompleto. Per dati importanti, conservare una copia separata ad applicazione chiusa.
+
+## Struttura MVC
 
 | Package | Responsabilità |
 | --- | --- |
-| `model` | Entità, archivi in memoria e regole di gestione delle prenotazioni |
-| `view` | Dialoghi dell'interfaccia e viste FXML nelle risorse |
-| `controller` | Avvio dell'applicazione e gestione delle interazioni con le viste |
-| `persistenza` | Lettura e scrittura dell'archivio locale |
+| `model` | Entità, validazione, elenchi e regole delle prenotazioni |
+| `view` | Dialoghi e viste FXML in `src/main/resources` |
+| `controller` | Avvio e gestione delle interazioni con le viste |
+| `persistenza` | Lettura e scrittura del formato testuale |
 
-## Test
+## Test e documentazione
 
-I test automatici usano JUnit 4 e si trovano in `src/test/java`. Per eseguirli:
+- [Proposta di specifica dei requisiti 1.1](Requirements%20Engineering/Requirements_Engineering_v1.1.pdf) 
+- [Documento di progettazione 2.3](Documentazione%20di%20design/Documento_di_Progettazione_Prenotazione_aule_v2.3.pdf).
 
-```bash
-mvn test
-```
-
-## Documentazione
-
-- [Specifica dei requisiti, versione 1.1](Requirements%20Engineering/Requirements%20Engineering%20v1.1.pdf)
-- [Documento di progettazione, versione 2.2](Documentazione%20di%20design/Documento_di_Progettazione_Prenotazione_aule_v2.2.pdf)
-
-Con Doxygen installato, eseguire `doxygen Doxyfile` dalla radice del progetto e aprire `html/index.html`.
+Per generare la documentazione delle interfacce pubbliche eseguire `doxygen Doxyfile` dalla radice del progetto e aprire `html/index.html`.
 
 ## Gruppo
 
