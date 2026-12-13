@@ -2,7 +2,7 @@
  * @file GestoreFile.java
  * @brief Salvataggio e caricamento dell'archivio su file di testo.
  * @author Pietro Iovaro
- * @version 2.1
+ * @version 2.2
  *
  */
 package it.unisa.diem.ids.persistenza;
@@ -89,13 +89,16 @@ public class GestoreFile {
     public void carica(Archivio destinazione) throws IOException {
         FileInputStream fis;
 
-        try{
+        try {
             fis = new FileInputStream(nomeFile);
-        }catch(FileNotFoundException e){
-            return;
+        } catch (FileNotFoundException e) {
+            if (!new File(nomeFile).exists()) {
+                return;
+            }
+            throw new IOException("Archivio non leggibile: " + nomeFile, e);
         }
 
-        try (BufferedReader in = new BufferedReader(new InputStreamReader(fis, StandardCharsets.UTF_8))) {
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(fis, StandardCharsets.UTF_8.newDecoder()))) {
             String line;
             int numero = 0;
             while ((line = in.readLine()) != null) {
