@@ -2,7 +2,7 @@
  * @file ControllerPrenotazioni.java
  * @brief Controller della sezione Prenotazioni (VistaPrenotazioni.fxml).
  * @author RaffaeleTucci
- * @version 2.1
+ * @version 2.2
  */
 package it.unisa.diem.ids.controller;
 
@@ -125,7 +125,8 @@ public class ControllerPrenotazioni {
         dpData.valueProperty().addListener((obs, vecchia, nuova) -> lstAuleLibere.getItems().clear());
         cmbInizio.valueProperty().addListener((obs, vecchia, nuova) -> lstAuleLibere.getItems().clear());
         cmbFine.valueProperty().addListener((obs, vecchia, nuova) -> lstAuleLibere.getItems().clear());
-
+        spnCapienza.getEditor().textProperty().addListener((obs, vecchia, nuova) -> lstAuleLibere.getItems().clear());
+        
         tabella.setRowFactory(vista -> {
             TableRow<Prenotazione> riga = new TableRow<>();
 
@@ -170,6 +171,8 @@ public class ControllerPrenotazioni {
 
         cmbFiltroDocente.setValue(null);
         cmbFiltroDocente.getItems().setAll(docenti);
+        lstAuleLibere.getItems().clear();
+        cmbDocente.setValue(null);
         cmbDocente.getItems().setAll(docenti);
         
         Set<String> denominazioni = new TreeSet<>();
@@ -340,7 +343,7 @@ public class ControllerPrenotazioni {
             TipoAttivita tipo = cmbTipo.getValue();
             String denominazione = cmbDenominazione.getEditor().getText();
 
-            if (aula == null) {
+            if (aula == null || archivio.getAule().cercaPerCodice(aula.getCodice()) != aula) {
                 throw new IllegalArgumentException("Aula non valida: selezionare un'aula libera.");
             }
             if (data == null) {
@@ -352,7 +355,7 @@ public class ControllerPrenotazioni {
             if (fine == null) {
                 throw new IllegalArgumentException("Ora di fine non valida: selezionare un orario.");
             }
-            if (docente == null) {
+            if (docente == null || archivio.getDocenti().cercaPerEmail(docente.getEmail()) != docente) {
                 throw new IllegalArgumentException("Docente non valido: selezionare un docente.");
             }
             if (tipo == null) {
