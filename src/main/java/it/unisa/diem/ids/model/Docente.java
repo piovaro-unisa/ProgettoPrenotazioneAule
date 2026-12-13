@@ -7,7 +7,7 @@
 /**
  * @file Docente.java
  * @brief Entità docente responsabile delle prenotazioni.
- * @version 1.1
+ * @version 1.1.1
  * @author gretamatarazzo
  */
 package it.unisa.diem.ids.model;
@@ -25,7 +25,8 @@ import java.util.*;
  */
 public class Docente implements Comparable<Docente>{
     
-    private static final String FORMATO_EMAIL = "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"; ///< Formato standard ammesso per l'e-mail: testo@dominio.estenzione. 
+    private static final String FORMATO_EMAIL =        
+    "[A-Za-z0-9_%+-]+(\\.[A-Za-z0-9_%+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z]{2,}"; ///< Formato ammesso per l'e-mail: testo@dominio.estenzione. Ogni punto separa parti non vuote e ciascuna componente del dominio deve iniziare e finire con una lettera o una cifra
     
     private final String email;
     private String nome;
