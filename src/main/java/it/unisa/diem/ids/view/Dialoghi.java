@@ -26,6 +26,12 @@ import javafx.scene.control.ButtonBar.ButtonData;
  */
 public class Dialoghi {
 
+    /**
+    * @brief Tipo enumerativo necessario per la scelta di cancellare una prenotazione ricorrente.
+    *
+    * Tipo necessario per il messaggio di pop-up che viene mostrato quando si sta eliminando
+    * una prenotazione
+    */
     public enum SceltaSerie { ///< Risposta alla domanda sulla cancellazione di un'occorenza di una serie.
         SOLO_QUESTA, ///< Cancellare solo l'occorenza selezionata (UC16).
         TUTTE_FUTURE, ///< Cancallare l'occorenza selezionata e tutte le successive (UC17).
