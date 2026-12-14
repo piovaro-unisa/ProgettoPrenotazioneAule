@@ -1,4 +1,4 @@
-# Prenotazione Aule
+# UniSpace
 
 Progetto di Ingegneria del Software, Università degli Studi di Salerno, A.A. 2026/2027.
 
@@ -6,7 +6,7 @@ L'applicazione JavaFX gestisce aule e docenti, cerca le aule disponibili e regis
 
 ## Avvio rapido
 
-Estrarre lo ZIP in una cartella separata per conservare eventuali archivi di lavoro. Aprire PowerShell nella cartella `PrenotazioneAule` che contiene `pom.xml` e `archivio.txt`. Con `JAVA_HOME` impostato su Oracle JDK 8 con JavaFX 8, eseguire il JAR incluso.
+Estrarre lo ZIP in una cartella separata per conservare eventuali archivi di lavoro. Aprire PowerShell nella cartella `UniSpace` che contiene `pom.xml` e `archivio.txt`. Con `JAVA_HOME` impostato su Oracle JDK 8 con JavaFX 8, eseguire il JAR incluso.
 
 ```powershell
 & "$env:JAVA_HOME\bin\java.exe" -jar .\target\ids-1.1.jar
@@ -23,7 +23,7 @@ mvn clean verify
 
 ## Archivio locale
 
-La cartella di avvio deve essere scrivibile. Il file `archivio.txt` incluso contiene 30 aule, 24 docenti e 74 prenotazioni. Per iniziare da zero, avviare l'applicazione da una cartella senza archivio. Il primo salvataggio crea il file.
+La cartella di avvio deve essere scrivibile. Il file `archivio.txt` incluso contiene già aule, docenti e prenotazioni. Per iniziare da zero, avviare l'applicazione da una cartella senza archivio. Il primo salvataggio crea il file.
 
 Ogni salvataggio riscrive direttamente il file in UTF-8. Un'interruzione durante la scrittura può lasciare il file incompleto. Per dati importanti, conservare una copia separata ad applicazione chiusa.
 

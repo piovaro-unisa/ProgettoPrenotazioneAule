@@ -32,7 +32,7 @@ public class Main extends Application {
     
     private static final String FILE_ARCHIVIO = "archivio.txt"; ///<File dell'archivio, creato nella cartella da cui si avvia il programma (ED4.1).
     private static final String PERCORSO_VISTE = "/it/unisa/diem/ids/view/"; ///<Cartella delle viste dentro src/main/resources.
-    private static final String TITOLO = "Prenotazione aule"; ///<Titolo della finestra principale.
+    private static final String TITOLO = "UniSpace"; ///<Titolo della finestra principale.
     private static final int LARGHEZZA = 1100; ///< Larghezza iniziale della finestra, in pixel.
     private static final int ALTEZZA = 800; ///< Altezza iniziale della finestra, in pixel.
 
