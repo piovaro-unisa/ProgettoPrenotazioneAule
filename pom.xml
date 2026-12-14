@@ -19,6 +19,7 @@
         <maven.compiler.target>1.8</maven.compiler.target>
         <!-- Classe main: usata da NetBeans (Run), da exec:java e dal manifest del jar -->
         <exec.mainClass>it.unisa.diem.ids.controller.Main</exec.mainClass>
+        <packageClassName>it.unisa.diem.ids.controller.Main</packageClassName>
     </properties>
 
     <dependencies>
