@@ -2,7 +2,7 @@
  * @file ControllerPrenotazioni.java
  * @brief Controller della sezione Prenotazioni (VistaPrenotazioni.fxml).
  * @author RaffaeleTucci
- * @version 2.2
+ * @version 2.3
  */
 package it.unisa.diem.ids.controller;
 
@@ -465,7 +465,8 @@ public class ControllerPrenotazioni {
         }
 
         Dialoghi.SceltaSerie scelta = Dialoghi.SceltaSerie.SOLO_QUESTA;
-        if (prenotazione.isRicorrente() && !archivio.getPrenotazioni().isIniziata(prenotazione)) {
+        if (prenotazione.isRicorrente() && !archivio.getPrenotazioni().isIniziata(prenotazione)
+                && archivio.getPrenotazioni().contaOccorrenzeFuture(prenotazione) > 1) {
             scelta = Dialoghi.chiediSceltaSerie();
             if (scelta == Dialoghi.SceltaSerie.ANNULLA) {
                 lblStato.setText("Cancellazione annullata.");
